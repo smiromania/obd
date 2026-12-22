@@ -53,6 +53,7 @@ To publish your own copy, change the domain in `wrangler.jsonc`, `scripts/guides
 
 ## Data and licenses
 
+- The code is under the [MIT license](LICENSE). The data below keeps its own licenses.
 - `public/data/profiles` and `public/data/profiles.json` are adapted from [OBDb](https://github.com/OBDb) and its contributors, converted to a compact format. They are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), also in this repository.
 - `public/data/dtc` and `public/data/dtc-titles.json` come from [OBDex](https://github.com/foerbsnavi/OBDex), CC0.
 - `tests/fixtures/ddt-vectors.json` holds random values computed with ddt4all as a test reference. No ddt4all code or database is included.

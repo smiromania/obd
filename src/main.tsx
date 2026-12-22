@@ -1,12 +1,10 @@
+import './secure'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { App } from './app/App'
 import { boot } from './app/connection'
 import './styles/main.css'
-
-// Bluetooth and serial only exist on secure pages.
-if (!isSecureContext && location.protocol === 'http:') location.replace(location.href.replace(/^http:/, 'https:'))
 
 boot()
 createRoot(document.getElementById('root')!).render(

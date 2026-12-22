@@ -78,3 +78,15 @@ test('an adapter without a car gives a useful message', async ({ page }) => {
   // Then
   await expect(page.getByRole('alert')).toContainText('mașina nu răspunde', { timeout: 20_000 })
 })
+
+test('an insecure address moves to https', async ({ page }) => {
+  // Given
+  await page.route('http://obd.test/**', async (r) => r.fulfill({ response: await r.fetch({ url: r.request().url().replace('http://obd.test', new URL(test.info().project.use.baseURL!).origin) }) }))
+  const moved = page.waitForRequest('https://obd.test/en')
+  await page.route('https://obd.test/**', (r) => r.fulfill({ contentType: 'text/html', body: 'ok' }))
+  // When
+  await page.goto('http://obd.test/en').catch(() => {})
+  // Then
+  await moved
+  await expect(page).toHaveURL('https://obd.test/en')
+})

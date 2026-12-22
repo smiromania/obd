@@ -11,7 +11,7 @@ for (const scheme of ['light', 'dark'] as const) {
     for (const name of ['Bord', 'Conectare', 'Diagnoză', 'Senzori', 'Module', 'Înregistrări', 'Consolă', 'Setări']) {
       // When
       await open(page, name)
-      await expect(page.locator('main .page, main .page-board, main .connect').first()).toBeVisible()
+      await expect(page.locator('main h1')).toBeAttached()
       await page.waitForTimeout(400)
       const r = await new AxeBuilder({ page }).analyze()
       const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)

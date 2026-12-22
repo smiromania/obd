@@ -31,6 +31,8 @@ function scale(r: Pick<Reading, 'min' | 'max'>, most: number) {
   const span = r.max - r.min
   let step = 10 ** Math.floor(Math.log10(span / most))
   for (const k of [2, 2.5, 2]) if (Math.floor(r.max / step + 1e-6) - Math.ceil(r.min / step - 1e-6) + 1 > most) step *= k
+  // Rev counters are read in whole thousands.
+  if (r.max >= 3000) step = Math.max(step, 1000)
   const count = (st: number) => {
     const out: number[] = []
     for (let i = Math.ceil(r.min / st - 1e-6); i * st <= r.max + st * 1e-6; i++) out.push(i * st || 0)

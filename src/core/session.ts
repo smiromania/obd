@@ -258,12 +258,18 @@ export class Session {
       if (t.ext) {
         if (!(await this.atOk('ATCEA' + t.ext))) throw new ElmError('unsupported', 'extended address')
       } else if (this.adapter.extended) await this.atOk('ATCEA')
-      if (this.adapter.flowControl) {
+      // A question to several modules leaves flow control to the adapter, which replies to whichever one answers.
+      if (t.tx === '7DF' || t.tx.startsWith('18DB')) await this.atOk('ATFCSM0')
+      else if (this.adapter.flowControl) {
         await this.atOk('ATFCSH' + t.tx)
         await this.atOk('ATFCSD' + (t.ext ?? '') + '300000')
         await this.atOk('ATFCSM1')
       }
-      if (!(await this.atOk('ATCRA' + t.rx))) throw new ElmError('unsupported', 'receive filter')
+      if (!(await this.atOk('ATCRA' + t.rx))) {
+        // Older copies only know the filter and mask pair.
+        const filter = await this.atOk('ATCF' + t.rx.replaceAll('X', '0'))
+        if (!filter || !(await this.atOk('ATCM' + (wide ? '1' : '7') + t.rx.slice(1).replace(/[^X]/g, 'F').replaceAll('X', '0')))) throw new ElmError('unsupported', 'receive filter')
+      }
     }
     this.target = key
   }
@@ -599,12 +605,14 @@ export class Session {
 export function profileTarget(c: { h: string; r?: string; x?: string; p?: string; t?: string }): Target {
   if (c.h.length <= 3) {
     const tx = c.h.toUpperCase()
-    const rx = c.r ?? (c.x && tx === '6F1' ? '6' + c.x : (parseInt(tx, 16) + 8).toString(16))
+    // 7DF asks every module; without a given reply address the engine is the one meant.
+    const rx = c.r ?? (tx === '7DF' ? '7E8' : c.x && tx === '6F1' ? '6' + c.x : (parseInt(tx, 16) + 8).toString(16))
     return { tx, rx: rx.toUpperCase().padStart(3, '0'), ext: c.x?.toUpperCase() }
   }
   const pri = c.p ?? '18'
   const tst = c.t ?? 'F1'
   const r = c.r ?? ''
+  if (pri === '18' && /^DB/i.test(c.h)) return { tx: ('18' + c.h + tst).toUpperCase(), rx: '18DA' + tst + (r.slice(-2) || 'XX').toUpperCase(), ext: c.x?.toUpperCase() }
   const rx = r.length === 8 ? r : r.length === 6 ? pri + r : pri + c.h.slice(0, 2) + tst + (r || c.h.slice(2, 4))
   return { tx: (pri + c.h + tst).toUpperCase(), rx: rx.toUpperCase(), ext: c.x?.toUpperCase() }
 }

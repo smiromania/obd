@@ -48,8 +48,11 @@ async function start(): Promise<void> {
   }
   s.onAudit = (a) => useStore.getState().addAudit(a)
   s.onStep = (step) => rt({ step })
+  let up = false
+  let gone = false
   s.link.onClose = () => {
-    if (session === s) void lost()
+    gone = true
+    if (session === s && up) void lost()
   }
   rt({ status: 'connecting', step: 'port', error: null, kind: transport.kind, label: transport.label, vin: '', adapter: null, protocol: 0, rate: 0 })
   try {
@@ -57,6 +60,8 @@ async function start(): Promise<void> {
     if (mine !== attempt) return void s.close()
     const vin = await s.readVin()
     if (mine !== attempt) return void s.close()
+    if (gone) throw new ElmError('closed')
+    up = true
     if (transport instanceof SimTransport) {
       const { car } = transport
       useStore.getState().set({
@@ -93,17 +98,15 @@ export function reportPickError(e: unknown) {
 async function lost() {
   poller?.stop()
   void stopRecording()
-  useRuntime.setState({ status: 'lost', rate: 0 })
-  const mine = attempt
-  for (let i = 0; i < 3; i++) {
-    await new Promise((r) => setTimeout(r, 2000))
-    if (mine !== attempt || useRuntime.getState().status !== 'lost') return
-    try {
-      await start()
-    } catch {
-      /* handled in start */
-    }
-    return
+  let mine = attempt
+  // A cable knocked loose or a car restart takes a while, so the pauses grow: about a minute in total.
+  for (const wait of [1000, 2000, 4000, 8000, 15000, 30000]) {
+    useRuntime.setState({ status: 'lost', rate: 0, error: null })
+    await new Promise((r) => setTimeout(r, wait))
+    if (mine !== attempt) return
+    mine++
+    await start()
+    if (useRuntime.getState().status !== 'idle' || mine !== attempt) return
   }
 }
 

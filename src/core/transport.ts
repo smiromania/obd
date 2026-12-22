@@ -53,7 +53,20 @@ export class SerialTransport extends Base {
   clone = () => new SerialTransport(this.port, this.baud, this.kind === 'bluetooth')
 
   async open() {
-    await this.port.open({ baudRate: this.baud, bufferSize: 4096 })
+    const options = { baudRate: this.baud, bufferSize: 4096 }
+    try {
+      await this.port.open(options)
+    } catch (e) {
+      // A cable that was pulled out and put back shows up as a new port with the same USB numbers.
+      const id = this.port.getInfo?.() ?? {}
+      const again = id.usbVendorId === undefined ? undefined : (await navigator.serial.getPorts()).find((p) => {
+        const other = p.getInfo()
+        return p !== this.port && other.usbVendorId === id.usbVendorId && other.usbProductId === id.usbProductId
+      })
+      if (!again) throw e
+      await again.open(options)
+      this.port = again
+    }
     void this.pump()
   }
 
@@ -141,7 +154,11 @@ export class BleTransport extends Base {
   async open() {
     const gatt = await this.device.gatt!.connect()
     this.device.addEventListener('gattserverdisconnected', this.onDrop)
-    const services = await gatt.getPrimaryServices()
+    // The browser throws when the device has none of the expected services.
+    const services = await gatt.getPrimaryServices().catch((e: Error) => {
+      if (e.name === 'NotFoundError') return []
+      throw e
+    })
     for (const s of services) {
       const chars = await s.getCharacteristics().catch(() => [])
       const rx = chars.find((c) => c.properties.notify || c.properties.indicate)

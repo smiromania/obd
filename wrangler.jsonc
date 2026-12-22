@@ -3,6 +3,9 @@
   "compatibility_date": "2026-10-01",
   "workers_dev": false,
   "routes": [{ "pattern": "obd.ionelul.com", "custom_domain": true }],
-  // Static files only. dist/_headers sets caching and security headers.
-  "assets": { "directory": "./dist", "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" }
+  "main": "src/mcp/worker.ts",
+  // Code runs only for /mcp and for addresses without a file; pages stay static.
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "4327", "simple": { "limit": 60, "period": 60 } }],
+  // dist/_headers sets caching and security headers.
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/mcp"], "not_found_handling": "404-page", "html_handling": "auto-trailing-slash" }
 }

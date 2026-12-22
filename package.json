@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node scripts/build-pages.mjs && node scripts/build-sw.mjs",
+    "build": "tsc --noEmit && vite build && vite build --config vite.mcp.config.ts && node scripts/build-pages.mjs && node scripts/build-sw.mjs",
     "preview": "wrangler dev --port 4327",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
@@ -23,16 +23,19 @@
     "@fontsource/b612-mono": "^5.3.1",
     "@fontsource/barlow": "^5.3.1",
     "@fontsource/barlow-semi-condensed": "^5.3.1",
+    "@modelcontextprotocol/server": "^2.6.0",
     "@phosphor-icons/react": "^2.1.10",
     "dseg": "^0.46.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.8",
+    "zod": "^4.6.7",
     "zustand": "^5.1.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
+    "@modelcontextprotocol/client": "^2.6.0",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",

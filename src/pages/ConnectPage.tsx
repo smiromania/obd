@@ -79,8 +79,8 @@ export function ConnectPage() {
             </ul>
             <nav className="guides" aria-label={L('Ghiduri', 'Guides')}>
               {(lang === 'ro'
-                ? [['/ro/ghid/adaptoare-obd2', 'Ce adaptor să cumperi'], ['/ro/ghid/masini-compatibile', 'Mașini compatibile'], ['/ro/coduri', 'Coduri de eroare'], ['/ro/ghid/siguranta', 'Cum te protejează aplicația']]
-                : [['/guide/obd2-adapters', 'Which adapter to buy'], ['/guide/compatible-cars', 'Compatible cars'], ['/codes', 'Trouble codes'], ['/guide/safety', 'How the app protects your car']]
+                ? [['/ro/ghid/adaptoare-obd2', 'Ce adaptor să cumperi'], ['/ro/ghid/masini-compatibile', 'Mașini compatibile'], ['/ro/coduri', 'Coduri de eroare'], ['/ro/ghid/siguranta', 'Cum te protejează aplicația'], ['/ro/ghid/mcp', 'Folosește cu un asistent AI']]
+                : [['/guide/obd2-adapters', 'Which adapter to buy'], ['/guide/compatible-cars', 'Compatible cars'], ['/codes', 'Trouble codes'], ['/guide/safety', 'How the app protects your car'], ['/guide/mcp', 'Use with an AI assistant']]
               ).map(([href, t]) => <a key={href} href={href}>{t}</a>)}
             </nav>
           </>

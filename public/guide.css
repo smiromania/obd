@@ -18,3 +18,4 @@ p, li { max-width: 70ch; } p { margin: 0 0 12px; text-wrap: pretty; } a { color:
 .wrap { overflow-x: auto; } table { border-collapse: collapse; width: 100%; } th, td { text-align: left; padding: 9px 16px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; } th { font-weight: 600; }
 .cars { columns: 2 320px; column-gap: 40px; } .cars section { break-inside: avoid; } .cars h3 { margin-top: 0; } .cars p { color: var(--ink-2); margin-bottom: 18px; }
 footer { color: var(--ink-2); border-top: 1px solid var(--line); font-size: .95rem; }
+pre { overflow-x: auto; margin: 0 0 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 4px; } code { font: .92em ui-monospace, 'SF Mono', Consolas, monospace; }

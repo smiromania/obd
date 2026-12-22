@@ -9,7 +9,10 @@ test('dragging and resizing move a gauge, undo brings it back', async ({ page })
   await page.getByRole('button', { name: 'Editează' }).first().click()
   const w = page.getByTestId('widget').last()
   await expect.poll(async () => (await board.boundingBox())!.width).toBeLessThan(wide)
-  await expect.poll(() => w.evaluate((e: HTMLElement) => Math.abs(e.offsetLeft - parseFloat(e.style.left)) + Math.abs(e.offsetTop - parseFloat(e.style.top)))).toBeLessThan(2)
+  await expect.poll(() => w.evaluate((e: HTMLElement) => {
+    const [mine, all] = [e.getBoundingClientRect(), e.closest('.board')!.getBoundingClientRect()]
+    return mine.right <= all.right && Math.abs(e.offsetLeft - parseFloat(e.style.left)) < 1
+  })).toBe(true)
   await w.hover()
   const before = (await w.boundingBox())!
   // When

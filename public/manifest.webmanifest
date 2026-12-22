@@ -1,13 +1,13 @@
 {
-  "name": "Bord: diagnoză OBD2",
+  "name": "Bord: OBD2 diagnostics",
   "short_name": "Bord",
-  "description": "Bord digital și diagnoză auto prin adaptor OBD2, direct din browser.",
+  "description": "Digital dashboard and car diagnostics through an OBD2 adapter, right in the browser.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#10272d",
-  "theme_color": "#10272d",
-  "lang": "ro",
+  "background_color": "#273e5e",
+  "theme_color": "#273e5e",
+  "lang": "en",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },

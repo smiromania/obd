@@ -2,13 +2,13 @@
 @font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url(/fonts/barlow-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2122; }
 @font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url(/fonts/barlow-latin-ext-600-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F, U+2020-20C0; }
 @font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url(/fonts/barlow-latin-600-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2122; }
-:root { color-scheme: light dark; --bg: light-dark(#dce3e4, #132c33); --ink: light-dark(#13262b, #e8f0f0); --ink-2: light-dark(#46595f, #a9bfc4); --line: light-dark(#b9c5c8, #355963); --accent: light-dark(#0b5c66, #7fd0d8); --on: light-dark(#fff, #0c2329); }
+:root { color-scheme: light dark; --bg: light-dark(#eef1f4, #121c2c); --ink: light-dark(#17243a, #eef3f8); --ink-2: light-dark(#5a5f66, #b9c4d1); --line: light-dark(#bcc4ce, #48607f); --accent: light-dark(#273e5e, #7bbdea); --on: light-dark(#ffffff, #0d1727); }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.6 Barlow, system-ui, sans-serif; }
-header { background: #10272d; color: #eaf2f2; }
+header { background: #273e5e; color: #ffffff; }
 header div, main, footer { max-width: 900px; margin: 0 auto; padding: 14px 22px; }
 header div { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; }
-header a { color: #dfeaeb; text-decoration: none; padding: 8px 0; } header a:hover { text-decoration: underline; }
+header a { color: #ffffff; text-decoration: none; padding: 8px 0; } header a:hover { text-decoration: underline; }
 header a:first-child { font-size: 1.5rem; font-weight: 600; margin-right: auto; }
 main { padding-block: 34px 40px; }
 h1 { font-size: 2.1rem; line-height: 1.15; margin: 0 0 14px; text-wrap: balance; } h2 { font-size: 1.35rem; line-height: 1.25; margin: 34px 0 8px; } h3 { font-size: 1.08rem; margin: 22px 0 4px; }

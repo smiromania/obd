@@ -14,25 +14,21 @@
 @import '@fontsource/b612-mono/latin-700.css';
 @font-face { font-family: 'DSEG7'; src: url('dseg/fonts/DSEG7-Classic/DSEG7Classic-Bold.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 
-/* Red, amber, green and blue mean something on a dashboard, so the interface itself only uses petrol. */
+/* Red, amber, green and blue mean something on a dashboard, so each palette color has one job: navy for actions, blue for the active item, teal for good, red for danger. */
 :root {
   color-scheme: light;
-  --bg: #dce3e4; --panel: #f1f5f5; --raised: #ffffff; --ink: #13262b; --ink-2: #46595f; --line: #b9c5c8;
-  --accent: #0b5c66; --accent-ink: #ffffff; --accent-soft: #cfe1e3; --rail: #10272d; --rail-ink: #dfeaeb; --rail-2: #9db8bd;
-  --red: #b3241c; --red-bg: #f8dcd8; --amber: #7d4e00; --amber-bg: #f7e6c4; --green: #1a6b3f; --green-bg: #d5eadc;
+  --bg: #eef1f4; --panel: #f8f9fb; --raised: #ffffff; --ink: #17243a; --ink-2: #5a5f66; --line: #bcc4ce; --accent: #273e5e; --accent-ink: #ffffff; --accent-soft: #d9e8f4; --hi: #3892d0; --hi-ink: #0d1727; --rail: #273e5e; --rail-ink: #ffffff; --rail-2: #cdd8e6; --red: #9e2b26; --red-bg: #f6dedc; --amber: #7a4d00; --amber-bg: #f7e6c4; --green: #26555d; --green-bg: #d3e6e8;
   --font: 'Barlow', system-ui, sans-serif; --font-num: 'Barlow Semi Condensed', 'Barlow', sans-serif; --mono: 'B612 Mono', ui-monospace, 'SF Mono', Consolas, monospace;
   --r: 4px;
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #132c33; --panel: #1a3840; --raised: #234650; --ink: #e8f0f0; --ink-2: #b4c8cc; --line: #355963;
-  --accent: #7fd0d8; --accent-ink: #0c2329; --accent-soft: #28525c; --rail: #0d2127; --red: #ff9d93; --red-bg: #552b2b; --amber: #ffc766; --amber-bg: #4b3d1e; --green: #6fd6a0; --green-bg: #1f4a38;
+  --bg: #121c2c; --panel: #1a2840; --raised: #273e5e; --ink: #eef3f8; --ink-2: #b9c4d1; --line: #48607f; --accent: #7bbdea; --accent-ink: #0d1727; --accent-soft: #2c4c70; --hi: #3892d0; --hi-ink: #0d1727; --rail: #0d1727; --rail-ink: #ffffff; --rail-2: #b3c1d2; --red: #ffa39c; --red-bg: #5a2422; --amber: #ffc766; --amber-bg: #4b3d1e; --green: #7fcbd3; --green-bg: #26555d;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --bg: #132c33; --panel: #1a3840; --raised: #234650; --ink: #e8f0f0; --ink-2: #b4c8cc; --line: #355963;
-    --accent: #7fd0d8; --accent-ink: #0c2329; --accent-soft: #28525c; --rail: #0d2127; --red: #ff9d93; --red-bg: #552b2b; --amber: #ffc766; --amber-bg: #4b3d1e; --green: #6fd6a0; --green-bg: #1f4a38;
+    --bg: #121c2c; --panel: #1a2840; --raised: #273e5e; --ink: #eef3f8; --ink-2: #b9c4d1; --line: #48607f; --accent: #7bbdea; --accent-ink: #0d1727; --accent-soft: #2c4c70; --hi: #3892d0; --hi-ink: #0d1727; --rail: #0d1727; --rail-ink: #ffffff; --rail-2: #b3c1d2; --red: #ffa39c; --red-bg: #5a2422; --amber: #ffc766; --amber-bg: #4b3d1e; --green: #7fcbd3; --green-bg: #26555d;
   }
 }
 
@@ -104,9 +100,9 @@ input[type='color'] { width: 48px; height: 36px; padding: 2px; border: 1px solid
 .rail { position: sticky; top: 0; height: 100dvh; display: flex; flex-direction: column; gap: 2px; padding: 14px 10px; background: var(--rail); color: var(--rail-ink); overflow-y: auto; }
 .brand { font: 600 1.7rem/1 var(--font-num); padding: 4px 12px 18px; }
 .rail a, .rail button { display: flex; align-items: center; justify-content: flex-start; gap: 12px; min-height: 44px; padding: 8px 12px; border: 0; border-radius: var(--r); background: none; color: var(--rail-2); font-weight: 500; text-decoration: none; }
-.rail a:hover, .rail button:hover { background: #1d3d46 !important; color: var(--rail-ink); }
-.rail a.active { background: #28505a; color: #fff; }
-.rail :focus-visible { outline-color: #7fd0d8; }
+.rail a:hover, .rail button:hover { background: rgb(255 255 255 / 0.12) !important; color: var(--rail-ink); }
+.rail a.active, .rail a.active:hover { background: var(--hi) !important; color: var(--hi-ink); }
+.rail :focus-visible { outline-color: #fff; }
 .rail .more { display: none; }
 .main { display: flex; flex-direction: column; min-width: 0; min-height: 100dvh; }
 main { flex: 1; display: flex; flex-direction: column; min-width: 0; outline: none; }
@@ -122,7 +118,7 @@ main { flex: 1; display: flex; flex-direction: column; min-width: 0; outline: no
 .level { color: var(--ink); text-decoration: none; padding: 4px 10px; border: 1px solid var(--line); border-radius: var(--r); white-space: nowrap; }
 .level[data-level='service'] { background: var(--amber-bg); border-color: transparent; }
 .level[data-level='expert'] { background: var(--red-bg); border-color: var(--red); color: var(--red); font-weight: 600; }
-.alarm { position: fixed; z-index: 40; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 14px 20px; border-radius: 6px; background: #b3241c; color: #fff; font-size: 1.1rem; box-shadow: 0 8px 24px rgb(0 0 0 / 0.35); max-width: calc(100vw - 24px); }
+.alarm { position: fixed; z-index: 40; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 14px 20px; border-radius: 6px; background: #9e2b26; color: #fff; font-size: 1.1rem; box-shadow: 0 8px 24px rgb(0 0 0 / 0.35); max-width: calc(100vw - 24px); }
 .alarm b { display: block; }
 
 /* Pages */
@@ -181,7 +177,7 @@ table.data { border-collapse: collapse; width: 100%; font-variant-numeric: tabul
 /* Dialog */
 .dialog { border: 0; padding: 0; border-radius: 8px; background: var(--panel); color: var(--ink); width: min(620px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); box-shadow: 0 18px 50px rgb(0 0 0 / 0.35); }
 .dialog.wide { width: min(1080px, calc(100vw - 24px)); }
-.dialog::backdrop { background: rgb(9 24 28 / 0.6); }
+.dialog::backdrop { background: rgb(13 23 39 / 0.6); }
 .dialog-body { display: grid; gap: 16px; padding: 18px 22px 24px; }
 .dialog header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .dialog form { display: grid; gap: 14px; }

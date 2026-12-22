@@ -24,7 +24,7 @@ export interface Skin {
 }
 
 export const SKINS: Skin[] = [
-  { id: 'petrol', name: { ro: 'Petrol', en: 'Petrol' }, bg: '#10272D', face: '#17363E', rim: '#28505A', ink: '#EAF2F2', dim: '#9DB8BD', needle: '#FF8A4C', track: '#2B4F58', warn: '#FFC04D', crit: '#FF6B5E', ok: '#58CF97', font: 'barlow', sweep: [-130, 130], ticks: 'line', numerals: 'in', needleShape: 'taper', hub: 9 },
+  { id: 'petrol', name: { ro: 'Silverstone', en: 'Silverstone' }, bg: '#273E5E', face: '#121C2C', rim: '#6D6D6D', ink: '#FFFFFF', dim: '#B9C4D1', needle: '#3892D0', track: '#26555D', warn: '#FFC04D', crit: '#FF7A70', ok: '#6CC7D1', font: 'barlow', sweep: [-130, 130], ticks: 'line', numerals: 'in', needleShape: 'taper', hub: 9 },
   { id: 'clasic', name: { ro: 'Clasic negru', en: 'Classic black' }, bg: '#2B2825', face: '#0D0D0C', rim: '#5B5650', ink: '#F7F5EE', dim: '#B5AFA5', needle: '#FF5226', track: '#3A3733', warn: '#FFB62E', crit: '#FF4B3A', ok: '#5CC878', font: 'barlow', sweep: [-135, 135], ticks: 'block', numerals: 'in', needleShape: 'paddle', hub: 13 },
   { id: 'alb', name: { ro: 'Cadran alb', en: 'White dial' }, bg: '#AEB7BC', face: '#FBFBF8', rim: '#7F8A90', ink: '#16191B', dim: '#4E585D', needle: '#D41F0C', track: '#D5DADC', warn: '#B36B00', crit: '#C8190A', ok: '#1F7F45', font: 'barlow', sweep: [-125, 125], ticks: 'line', numerals: 'in', needleShape: 'blade', hub: 11 },
   { id: 'lcd', name: { ro: 'Digital 1985', en: 'Digital 1985' }, bg: '#0B2320', face: '#0F2C28', rim: '#1D4A43', ink: '#7CF5D2', dim: '#58B79F', needle: '#7CF5D2', track: '#1A413A', warn: '#FFC247', crit: '#FF7A5C', ok: '#7CF5D2', font: 'seg', sweep: [-110, 110], ticks: 'block', numerals: 'out', needleShape: 'line', hub: 0, square: true },

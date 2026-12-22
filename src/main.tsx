@@ -5,6 +5,9 @@ import { App } from './app/App'
 import { boot } from './app/connection'
 import './styles/main.css'
 
+// Bluetooth and serial only exist on secure pages.
+if (!isSecureContext && location.protocol === 'http:') location.replace(location.href.replace(/^http:/, 'https:'))
+
 boot()
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

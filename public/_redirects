@@ -1,0 +1,13 @@
+/bord /dashboard 301
+/diagnoza /diagnosis 301
+/senzori /sensors 301
+/module /modules 301
+/inregistrari /recordings 301
+/consola /console 301
+/setari /settings 301
+/en / 301
+/en/guide/* /guide/:splat 301
+/en/codes /codes 301
+/en/codes/* /codes/:splat 301
+/ghid/* /ro/ghid/:splat 301
+/coduri /ro/coduri 301

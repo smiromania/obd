@@ -82,7 +82,7 @@ export function SettingsPage() {
       <section>
         <h2>{L('Afișare', 'Display')}</h2>
         <div className="rows">
-          <Segmented<Lang> label={L('Limbă', 'Language')} value={st.lang} onChange={(lang) => set({ lang })} options={[['ro', 'Română'], ['en', 'English']]} />
+          <Segmented<Lang> label={L('Limbă', 'Language')} value={st.lang} onChange={(lang) => set({ lang })} options={[['en', 'English'], ['ro', 'Română']]} />
           <Segmented<Theme> label={L('Temă', 'Theme')} value={st.theme} onChange={(theme) => set({ theme })} options={[['auto', L('Ca sistemul', 'System')], ['light', L('Zi', 'Day')], ['dark', L('Noapte', 'Night')]]} />
           <Segmented<UnitSystem> label={L('Unități', 'Units')} value={st.units} onChange={(units) => set({ units })} options={[['metric', L('Metrice', 'Metric')], ['imperial', L('Imperiale', 'Imperial')]]} />
         </div>

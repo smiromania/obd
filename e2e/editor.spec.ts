@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './ro'
 import { demo, open } from './helpers'
 
 test('dragging and resizing move a gauge, undo brings it back', async ({ page }) => {

@@ -84,6 +84,11 @@ const uid = () => crypto.randomUUID().slice(0, 8)
 export function toWidgets(t: Template): Widget[] {
   return t.widgets.map(([kind, s, x, y, w, h, opts]) => ({ id: uid(), kind, signals: Array.isArray(s) ? s : [s], x, y, w, h, opts: opts ?? {} }))
 }
-export function fromTemplate(t: Template, lang: 'ro' | 'en' = 'ro'): Dashboard {
+/** A dashboard still carrying its template's name follows the chosen language. */
+export function boardName(d: Dashboard, lang: 'ro' | 'en') {
+  const t = TEMPLATES.find((x) => x.id === d.template)
+  return t && (d.name === t.name.ro || d.name === t.name.en) ? t.name[lang] : d.name
+}
+export function fromTemplate(t: Template, lang: 'ro' | 'en' = 'en'): Dashboard {
   return { id: uid(), name: t.name[lang], skin: t.skin, custom: {}, widgets: toWidgets(t), template: t.id }
 }

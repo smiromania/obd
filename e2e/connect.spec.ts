@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './ro'
 import { demo, open } from './helpers'
 
 test('demo car connects and shows live values', async ({ page }) => {
@@ -48,7 +48,7 @@ test('serial adapter is driven through Web Serial after the rules are accepted',
   await expect(page.getByRole('dialog')).toContainText('doar citire')
   await page.getByRole('button', { name: 'Am înțeles, conectează' }).click()
   // Then
-  await expect(page).toHaveURL(/\/bord$/, { timeout: 20_000 })
+  await expect(page).toHaveURL(/\/dashboard$/, { timeout: 20_000 })
   const written = await page.evaluate(() => (window as unknown as { written: string[] }).written)
   expect(written[0]).toBe('ATZ')
   expect(written.every((c) => /^(AT|STI|0[1-9A])/.test(c) && c !== '04')).toBe(true)
@@ -70,7 +70,7 @@ test('an adapter without a car gives a useful message', async ({ page }) => {
       async close() {},
     }
     Object.defineProperty(navigator, 'serial', { value: { requestPort: async () => port, getPorts: async () => [] } })
-    localStorage.setItem('bord', JSON.stringify({ state: { accepted: true }, version: 1 }))
+    localStorage.setItem('bord', JSON.stringify({ state: { accepted: true, lang: 'ro' }, version: 2 }))
   })
   await page.goto('/')
   // When
@@ -82,11 +82,11 @@ test('an adapter without a car gives a useful message', async ({ page }) => {
 test('an insecure address moves to https', async ({ page }) => {
   // Given
   await page.route('http://obd.test/**', async (r) => r.fulfill({ response: await r.fetch({ url: r.request().url().replace('http://obd.test', new URL(test.info().project.use.baseURL!).origin) }) }))
-  const moved = page.waitForRequest('https://obd.test/en')
+  const moved = page.waitForRequest('https://obd.test/ro')
   await page.route('https://obd.test/**', (r) => r.fulfill({ contentType: 'text/html', body: 'ok' }))
   // When
-  await page.goto('http://obd.test/en').catch(() => {})
+  await page.goto('http://obd.test/ro').catch(() => {})
   // Then
   await moved
-  await expect(page).toHaveURL('https://obd.test/en')
+  await expect(page).toHaveURL('https://obd.test/ro')
 })

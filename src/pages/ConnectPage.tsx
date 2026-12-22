@@ -34,7 +34,7 @@ export function ConnectPage() {
       // A closed transport cannot be reopened, so reconnecting builds a new one on the same device.
       const again = first.clone
       await connect(() => (used ? again() : ((used = true), first)))
-      if (useRuntime.getState().status === 'ready') nav('/bord')
+      if (useRuntime.getState().status === 'ready') nav('/dashboard')
     } catch (e) {
       reportPickError(e)
     }
@@ -42,7 +42,7 @@ export function ConnectPage() {
   const demo = async (id: string) => {
     const car = SIM_CARS.find((c) => c.id === id)!
     await connectDemo(() => new SimTransport(car))
-    if (useRuntime.getState().status === 'ready') nav('/bord')
+    if (useRuntime.getState().status === 'ready') nav('/dashboard')
   }
 
   const busy = rt.status === 'connecting' || rt.status === 'lost'
@@ -79,8 +79,8 @@ export function ConnectPage() {
             </ul>
             <nav className="guides" aria-label={L('Ghiduri', 'Guides')}>
               {(lang === 'ro'
-                ? [['/ghid/adaptoare-obd2', 'Ce adaptor să cumperi'], ['/ghid/masini-compatibile', 'Mașini compatibile'], ['/coduri', 'Coduri de eroare'], ['/ghid/siguranta', 'Cum te protejează aplicația']]
-                : [['/en/guide/obd2-adapters', 'Which adapter to buy'], ['/en/guide/compatible-cars', 'Compatible cars'], ['/en/codes', 'Trouble codes'], ['/en/guide/safety', 'How the app protects your car']]
+                ? [['/ro/ghid/adaptoare-obd2', 'Ce adaptor să cumperi'], ['/ro/ghid/masini-compatibile', 'Mașini compatibile'], ['/ro/coduri', 'Coduri de eroare'], ['/ro/ghid/siguranta', 'Cum te protejează aplicația']]
+                : [['/guide/obd2-adapters', 'Which adapter to buy'], ['/guide/compatible-cars', 'Compatible cars'], ['/codes', 'Trouble codes'], ['/guide/safety', 'How the app protects your car']]
               ).map(([href, t]) => <a key={href} href={href}>{t}</a>)}
             </nav>
           </>
@@ -96,7 +96,7 @@ export function ConnectPage() {
         <Field label={L('Adresa programului', 'Program address')} error={/^wss?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/?$/.test(url) ? null : L('Trebuie să fie pe acest calculator, de exemplu ws://localhost:3535', 'It must be on this computer, for example ws://localhost:3535')}>
           {(id, d) => <input id={id} aria-describedby={d} value={url} onChange={(e) => setUrl(e.target.value)} />}
         </Field>
-        <div className="actions"><button className="primary" disabled={!/^wss?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/?$/.test(url)} onClick={() => { setWifi(false); guarded(() => void connect(() => new BridgeTransport(url)).then(() => useRuntime.getState().status === 'ready' && nav('/bord'))) }}>{L('Conectează', 'Connect')}</button></div>
+        <div className="actions"><button className="primary" disabled={!/^wss?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/?$/.test(url)} onClick={() => { setWifi(false); guarded(() => void connect(() => new BridgeTransport(url)).then(() => useRuntime.getState().status === 'ready' && nav('/dashboard'))) }}>{L('Conectează', 'Connect')}</button></div>
       </Dialog>
       <Dialog open={!!ask} onClose={() => setAsk(null)} title={L('Înainte de prima conectare', 'Before the first connection')}>
         <ul className="rules">
@@ -170,8 +170,8 @@ function Connected() {
       </dl>
       {a.copy && <Notice tone="warn">{L('Versiunea 1.5 nu a fost lansată niciodată de producătorul ELM, deci adaptorul e o copie. Erorile și senzorii standard merg de obicei; modulele și scrierile pot să nu meargă.', 'The ELM maker never released version 1.5, so this adapter is a copy. Codes and standard sensors usually work; modules and writes may not.')}</Notice>}
       <div className="actions">
-        <Link className="button primary" to="/bord">{L('Deschide bordul', 'Open the dashboard')}</Link>
-        <Link className="button" to="/diagnoza">{L('Verifică mașina', 'Check the car')}</Link>
+        <Link className="button primary" to="/dashboard">{L('Deschide bordul', 'Open the dashboard')}</Link>
+        <Link className="button" to="/diagnosis">{L('Verifică mașina', 'Check the car')}</Link>
         <button onClick={() => void disconnect()}>{L('Deconectează', 'Disconnect')}</button>
       </div>
     </div>

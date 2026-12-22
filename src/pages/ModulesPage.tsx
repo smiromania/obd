@@ -77,7 +77,7 @@ export function ModulesPage() {
   return (
     <div className="page">
       <h1>{L('Module', 'Modules')}</h1>
-      {!modules.length && <Notice action={<Link className="button" to="/diagnoza">{L('Diagnoză', 'Diagnosis')}</Link>}>{L('Doar calculatorul motorului e listat. Scanează toate modulele din Diagnoză ca să le vezi pe celelalte.', 'Only the engine computer is listed. Scan all modules in Diagnosis to see the rest.')}</Notice>}
+      {!modules.length && <Notice action={<Link className="button" to="/diagnosis">{L('Diagnoză', 'Diagnosis')}</Link>}>{L('Doar calculatorul motorului e listat. Scanează toate modulele din Diagnoză ca să le vezi pe celelalte.', 'Only the engine computer is listed. Scan all modules in Diagnosis to see the rest.')}</Notice>}
       <div className="modules">
         <ul className="mod-list">
           {list.map((m) => <li key={keyOf(m.target)}><button aria-current={m === mod} onClick={() => setSel(keyOf(m.target))}><b>{moduleName(m)}</b><small className="mono">{m.target.tx} / {m.target.rx}</small></button></li>)}

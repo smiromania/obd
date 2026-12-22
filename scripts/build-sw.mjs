@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 
 const assets = fs.readdirSync('dist/assets').filter((f) => /\.(js|css|woff2)$/.test(f)).map((f) => `/assets/${f}`)
-const shell = ['/', '/en', '/bord', '/diagnoza', '/senzori', '/module', '/inregistrari', '/consola', '/setari', '/icon.svg', '/manifest.webmanifest', '/data/profiles.json', '/data/dtc-titles.json', ...assets]
+const shell = ['/', '/ro', '/dashboard', '/diagnosis', '/sensors', '/modules', '/recordings', '/console', '/settings', '/icon.svg', '/manifest.webmanifest', '/data/profiles.json', '/data/dtc-titles.json', ...assets]
 const later = fs.readdirSync('dist/data/dtc').map((f) => `/data/dtc/${f}`)
 const hash = createHash('sha256')
 for (const f of shell) hash.update(f)

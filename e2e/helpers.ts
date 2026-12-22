@@ -3,7 +3,7 @@ import { expect, type Page } from '@playwright/test'
 export async function demo(page: Page, car: 'duster' | 'golf' | 'astra' | 'kona' = 'duster') {
   await page.goto('/')
   await page.getByTestId(`demo-${car}`).click()
-  await expect(page).toHaveURL(/\/bord$/, { timeout: 20_000 })
+  await expect(page).toHaveURL(/\/dashboard$/, { timeout: 20_000 })
 }
 /** Moves inside the app, so the connection stays open. */
 export async function open(page: Page, name: string) {

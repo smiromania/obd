@@ -7,7 +7,7 @@ import { getSignal } from '../core/signals'
 import { Board, Thumb } from '../gauges/Board'
 import { freeSpot, settle } from '../gauges/layout'
 import { SKINS, resolveSkin } from '../gauges/skins'
-import { fromTemplate, TEMPLATES, type Template } from '../gauges/templates'
+import { boardName, fromTemplate, TEMPLATES, type Template } from '../gauges/templates'
 import { decodeShare, encodeShare } from '../gauges/share'
 import { kindInfo, KINDS, type Dashboard, type Kind, type Widget, type WidgetOpts } from '../gauges/types'
 import { SensorPicker } from '../ui/SensorPicker'
@@ -15,6 +15,7 @@ import { Dialog, Field, Notice, Toggle } from '../ui/ui'
 
 export function DashboardPage() {
   const L = useL()
+  const lang = useStore((s) => s.lang)
   const { dashboards, active, set, saveDashboard, removeDashboard } = useStore()
   const board = dashboards.find((d) => d.id === active) ?? dashboards[0]
   const status = useRuntime((s) => s.status)
@@ -72,7 +73,7 @@ export function DashboardPage() {
     setMirror(false)
   }
   const share = async () => {
-    const url = `${location.origin}/bord#d=${encodeShare(board)}`
+    const url = `${location.origin}/dashboard#d=${encodeShare({ ...board, name: boardName(board, lang) })}`
     try {
       await navigator.clipboard.writeText(url)
       setMessage(L('Linkul bordului a fost copiat.', 'Dashboard link copied.'))
@@ -87,7 +88,7 @@ export function DashboardPage() {
       <h1 className="sr">{L('Bord', 'Dashboard')}</h1>
       <header className="board-bar">
         <select className="board-select" value={board.id} aria-label={L('Bord activ', 'Active dashboard')} onChange={(e) => { set({ active: e.target.value }); setSelected(null); setUndo([]) }}>
-          {dashboards.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
+          {dashboards.map((d) => <option key={d.id} value={d.id}>{boardName(d, lang)}</option>)}
         </select>
         <button aria-label={L('Șabloane', 'Templates')} onClick={() => setGallery(true)}><SquaresFour size={18} /><span>{L('Șabloane', 'Templates')}</span></button>
         <button aria-label={edit ? L('Gata', 'Done') : L('Editează', 'Edit')} aria-pressed={edit} onClick={() => { setEdit(!edit); setSelected(null) }}><PencilSimple size={18} /><span>{edit ? L('Gata', 'Done') : L('Editează', 'Edit')}</span></button>
@@ -96,7 +97,7 @@ export function DashboardPage() {
         {status === 'ready' && (recording ? (
           <button aria-label={L('Oprește înregistrarea', 'Stop recording')} className="is-rec" onClick={() => void stopRecording()}><Stop size={18} weight="fill" /><span>{L('Oprește înregistrarea', 'Stop recording')}</span></button>
         ) : (
-          <button aria-label={L('Înregistrează', 'Record')} onClick={() => startRecording(board.name)}><RecordIcon size={18} /><span>{L('Înregistrează', 'Record')}</span></button>
+          <button aria-label={L('Înregistrează', 'Record')} onClick={() => startRecording(boardName(board, lang))}><RecordIcon size={18} /><span>{L('Înregistrează', 'Record')}</span></button>
         ))}
         <button aria-label={L('Ecran complet', 'Full screen')} onClick={() => void goFull(false)}><CornersOut size={18} /><span>{L('Ecran complet', 'Full screen')}</span></button>
         <div className="menu-wrap">
@@ -105,9 +106,9 @@ export function DashboardPage() {
             <div className="menu" onKeyDown={(e) => e.key === 'Escape' && setMenu(false)}>
               <button onClick={() => void goFull(true)}><FlipHorizontal size={18} />{L('Oglindă pentru parbriz', 'Mirror for windscreen')}</button>
               <button onClick={() => { live.resetTrip(); setMenu(false) }}>{L('Resetează parcursul', 'Reset trip')}</button>
-              <button onClick={() => { const c = { ...structuredClone(board), id: crypto.randomUUID().slice(0, 8), name: `${board.name} 2` }; saveDashboard(c); set({ active: c.id }); setMenu(false) }}>{L('Duplică bordul', 'Duplicate dashboard')}</button>
+              <button onClick={() => { const c = { ...structuredClone(board), id: crypto.randomUUID().slice(0, 8), name: `${boardName(board, lang)} 2` }; saveDashboard(c); set({ active: c.id }); setMenu(false) }}>{L('Duplică bordul', 'Duplicate dashboard')}</button>
               <button onClick={() => void share()}>{L('Copiază linkul', 'Copy link')}</button>
-              <button onClick={() => { download(`${board.name}.bord.json`, JSON.stringify(board, null, 2), 'application/json'); setMenu(false) }}>{L('Descarcă fișierul', 'Download file')}</button>
+              <button onClick={() => { download(`${boardName(board, lang)}.bord.json`, JSON.stringify(board, null, 2), 'application/json'); setMenu(false) }}>{L('Descarcă fișierul', 'Download file')}</button>
               <button disabled={dashboards.length < 2} onClick={() => { removeDashboard(board.id); setMenu(false) }}>{L('Șterge bordul', 'Delete dashboard')}</button>
             </div>
           )}
@@ -122,12 +123,12 @@ export function DashboardPage() {
         {edit && <Inspector board={board} selected={selected} setSelected={setSelected} update={update} />}
       </div>
       <Gallery open={gallery} onClose={() => setGallery(false)} />
-      <Dialog open={!!shared} onClose={() => { setShared(null); history.replaceState(null, '', '/bord') }} title={L('Bord primit prin link', 'Dashboard from a link')}>
+      <Dialog open={!!shared} onClose={() => { setShared(null); history.replaceState(null, '', '/dashboard') }} title={L('Bord primit prin link', 'Dashboard from a link')}>
         {shared && (
           <>
             <Thumb skin={shared.skin} custom={shared.custom} widgets={shared.widgets} />
             <p><b>{shared.name}</b>, {shared.widgets.length} {L('indicatoare', 'gauges')}</p>
-            <div className="actions"><button className="primary" onClick={() => { saveDashboard(shared); set({ active: shared.id }); setShared(null); history.replaceState(null, '', '/bord') }}>{L('Adaugă la bordurile mele', 'Add to my dashboards')}</button></div>
+            <div className="actions"><button className="primary" onClick={() => { saveDashboard(shared); set({ active: shared.id }); setShared(null); history.replaceState(null, '', '/dashboard') }}>{L('Adaugă la bordurile mele', 'Add to my dashboards')}</button></div>
           </>
         )}
       </Dialog>
@@ -208,7 +209,7 @@ function Inspector({ board, selected, setSelected, update }: { board: Dashboard;
           onRemove={() => { update({ ...board, widgets: settle(board.widgets.filter((x) => x.id !== w.id)) }); setSelected(null) }} onClose={() => setSelected(null)} />
       ) : (
         <>
-          <Field label={L('Numele bordului', 'Dashboard name')}>{(id) => <input id={id} value={board.name} maxLength={40} onChange={(e) => update({ ...board, name: e.target.value })} />}</Field>
+          <Field label={L('Numele bordului', 'Dashboard name')}>{(id) => <input id={id} value={boardName(board, lang)} maxLength={40} onChange={(e) => update({ ...board, name: e.target.value })} />}</Field>
           <h3>{L('Adaugă indicator', 'Add a gauge')}</h3>
           <div className="kinds">{KINDS.map((k) => <button key={k.kind} onClick={() => start(k.kind)}>{k.name[lang]}</button>)}</div>
           <h3>{L('Aspect', 'Look')}</h3>

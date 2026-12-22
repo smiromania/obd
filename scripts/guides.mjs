@@ -63,18 +63,18 @@ const safetyEn = `
 
 export const PAGES = [
   {
-    ro: { path: '/ghid/adaptoare-obd2', title: 'Ce adaptor OBD2 să cumperi: Bluetooth, USB sau Wi-Fi', desc: 'Diferențele dintre adaptoarele ELM327 Bluetooth, BLE, USB și Wi-Fi, cum recunoști o clonă și cum le conectezi din browser.', h1: 'Ce adaptor OBD2 să cumperi', body: adaptersRo },
-    en: { path: '/en/guide/obd2-adapters', title: 'Which OBD2 adapter to buy: Bluetooth, USB or Wi-Fi', desc: 'How ELM327 Bluetooth, BLE, USB and Wi-Fi adapters differ, how to spot a clone, and how to connect them from a browser.', h1: 'Which OBD2 adapter to buy', body: adaptersEn },
+    ro: { path: '/ro/ghid/adaptoare-obd2', title: 'Ce adaptor OBD2 să cumperi: Bluetooth, USB sau Wi-Fi', desc: 'Diferențele dintre adaptoarele ELM327 Bluetooth, BLE, USB și Wi-Fi, cum recunoști o clonă și cum le conectezi din browser.', h1: 'Ce adaptor OBD2 să cumperi', body: adaptersRo },
+    en: { path: '/guide/obd2-adapters', title: 'Which OBD2 adapter to buy: Bluetooth, USB or Wi-Fi', desc: 'How ELM327 Bluetooth, BLE, USB and Wi-Fi adapters differ, how to spot a clone, and how to connect them from a browser.', h1: 'Which OBD2 adapter to buy', body: adaptersEn },
   },
   {
-    ro: { path: '/ghid/siguranta', title: 'Diagnoză OBD2 sigură: ce poate și ce nu poate face Bord', desc: 'Cum protejează Bord mașina: pornire doar în citire, verificarea vitezei și a bateriei, copie înainte de scriere și comenzi blocate definitiv.', h1: 'Cum îți protejează Bord mașina', body: safetyRo },
-    en: { path: '/en/guide/safety', title: 'Safe OBD2 diagnostics: what Bord can and cannot do', desc: 'How Bord protects your car: read-only start, speed and battery checks, a backup before every write, and commands that are always blocked.', h1: 'How Bord protects your car', body: safetyEn },
+    ro: { path: '/ro/ghid/siguranta', title: 'Diagnoză OBD2 sigură: ce poate și ce nu poate face Bord', desc: 'Cum protejează Bord mașina: pornire doar în citire, verificarea vitezei și a bateriei, copie înainte de scriere și comenzi blocate definitiv.', h1: 'Cum îți protejează Bord mașina', body: safetyRo },
+    en: { path: '/guide/safety', title: 'Safe OBD2 diagnostics: what Bord can and cannot do', desc: 'How Bord protects your car: read-only start, speed and battery checks, a backup before every write, and commands that are always blocked.', h1: 'How Bord protects your car', body: safetyEn },
   },
 ]
 
 export const HOME = {
   ro: {
-    path: '/', title: 'Bord: diagnoză OBD2 și bord digital în browser, gratuit',
+    path: '/ro', title: 'Bord: diagnoză OBD2 și bord digital în browser, gratuit',
     desc: 'Conectează un adaptor ELM327 prin Bluetooth sau USB și vezi turația, temperaturile și erorile mașinii direct în browser. Fără instalare, fără cont.',
     body: `<h1>Diagnoză OBD2 și bord digital, direct în browser</h1>
 <p>Bord citește mașina printr-un adaptor ELM327 sau STN, prin Bluetooth, Bluetooth LE, cablu USB sau Wi-Fi. Nu se instalează nimic și nu îți cere cont.</p>
@@ -84,7 +84,7 @@ export const HOME = {
 <p>Pe cele cu OBD2 standard, adică majoritatea mașinilor pe benzină din UE din 2001 și diesel din 2004. Pentru peste 700 de modele există și profiluri cu senzori proprii.</p>`,
   },
   en: {
-    path: '/en', title: 'Bord: free OBD2 diagnostics and digital dashboard in your browser',
+    path: '/', title: 'Bord: free OBD2 diagnostics and digital dashboard in your browser',
     desc: 'Connect an ELM327 adapter over Bluetooth or USB and see engine speed, temperatures and trouble codes right in your browser. No install, no account.',
     body: `<h1>OBD2 diagnostics and a digital dashboard, right in your browser</h1>
 <p>Bord reads your car through an ELM327 or STN adapter over Bluetooth, Bluetooth LE, USB cable or Wi-Fi. There is nothing to install and no account to create.</p>

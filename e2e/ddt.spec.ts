@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './ro'
 import { demo, hold, level, open } from './helpers'
 
 test('a ddt4all file shows named values and changes one with a backup', async ({ page }) => {

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './ro'
 import { demo, hold, level, open } from './helpers'
 
 test('check explains codes, freeze frame and readiness', async ({ page }) => {

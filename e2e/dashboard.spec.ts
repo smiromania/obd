@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './ro'
 import { TEMPLATES } from '../src/gauges/templates'
 import { demo } from './helpers'
 
@@ -38,7 +38,7 @@ test('a gauge can be added, changed, undone and survives a reload', async ({ pag
 test('warning on a shared link: nothing is stored until accepted', async ({ page }) => {
   // Given
   const raw = { name: 'Din link', skin: 'retro', custom: { bg: 'url(x)' }, widgets: [{ kind: 'dial', signals: ['rpm'], x: 0, y: 0, w: 99, h: 6, opts: { label: '<b>x</b>' } }, { kind: 'rau', signals: [] }] }
-  await page.goto('/bord#d=' + Buffer.from(JSON.stringify(raw)).toString('base64url'))
+  await page.goto('/dashboard#d=' + Buffer.from(JSON.stringify(raw)).toString('base64url'))
   // When
   await expect(page.getByRole('dialog')).toContainText('Din link')
   await expect(page.getByLabel('Bord activ').locator('option')).toHaveCount(2)

@@ -56,11 +56,12 @@ interface Actions {
   addAudit: (a: AuditEntry) => void
 }
 
-const first = [fromTemplate(TEMPLATES[0]), fromTemplate(TEMPLATES[1])]
+// English unless the Romanian address was opened.
+const startLang: Lang = typeof location !== 'undefined' && /^\/ro\/?$/.test(location.pathname) ? 'ro' : 'en'
+const first = [fromTemplate(TEMPLATES[0], startLang), fromTemplate(TEMPLATES[1], startLang)]
 
 export const initial = (): Persisted => ({
-  // The address decides the first language, so each page shows the text it is indexed for.
-  lang: typeof location !== 'undefined' && /^\/en\/?$/.test(location.pathname) ? 'en' : 'ro',
+  lang: startLang,
   theme: 'auto', units: 'metric', level: 'read', sound: true, accepted: false,
   vehicle: { fuel: 'petrol', displacement: 1600, redline: 6000, fuelPrice: 7.5 },
   car: { slug: null, year: null }, dashboards: first, active: first[0].id, custom: [], reports: [], audit: [], charted: ['rpm', 'speed', 'coolant'],
@@ -83,7 +84,9 @@ export const useStore = create<Persisted & Actions>()(
     }),
     {
       name: 'bord',
-      version: 1,
+      version: 2,
+      // Version 1 stored Romanian for everyone, chosen or not.
+      migrate: (old, v) => ({ ...(old as Persisted & Actions), ...(v < 2 ? { lang: startLang } : {}) }),
       // Expert mode never survives a restart: it has to be chosen again each time.
       partialize: (s) => ({ ...s, level: s.level === 'expert' ? 'service' : s.level }),
     },

@@ -19,6 +19,9 @@ const ConsolePage = page(() => import('../pages/ConsolePage'), 'ConsolePage')
 const RecordingsPage = page(() => import('../pages/RecordingsPage'), 'RecordingsPage')
 const SettingsPage = page(() => import('../pages/SettingsPage'), 'SettingsPage')
 
+// Addresses from before the English routes, kept for saved links and offline use.
+const OLD = { '/en': '/', '/bord': '/dashboard', '/diagnoza': '/diagnosis', '/senzori': '/sensors', '/module': '/modules', '/inregistrari': '/recordings', '/consola': '/console', '/setari': '/settings' }
+
 export function App() {
   const L = useL()
   const theme = useStore((s) => s.theme)
@@ -31,15 +34,15 @@ export function App() {
     document.documentElement.lang = lang
   }, [theme, lang])
   const nav = [
-    ['/', L('Conectare', 'Connect'), Plugs], ['/bord', L('Bord', 'Dashboard'), GaugeIcon], ['/diagnoza', L('Diagnoză', 'Diagnosis'), Engine], ['/senzori', L('Senzori', 'Sensors'), ChartLine],
-    ['/module', L('Module', 'Modules'), Cpu], ['/inregistrari', L('Înregistrări', 'Recordings'), Rec], ['/consola', L('Consolă', 'Console'), TerminalWindow], ['/setari', L('Setări', 'Settings'), GearSix],
+    [loc.pathname === '/ro' ? '/ro' : '/', L('Conectare', 'Connect'), Plugs], ['/dashboard', L('Bord', 'Dashboard'), GaugeIcon], ['/diagnosis', L('Diagnoză', 'Diagnosis'), Engine], ['/sensors', L('Senzori', 'Sensors'), ChartLine],
+    ['/modules', L('Module', 'Modules'), Cpu], ['/recordings', L('Înregistrări', 'Recordings'), Rec], ['/console', L('Consolă', 'Console'), TerminalWindow], ['/settings', L('Setări', 'Settings'), GearSix],
   ] as const
   const here = nav.find(([to]) => to === loc.pathname)
   useEffect(() => {
-    if (here && here[0] !== '/') document.title = `${here[1]} | Bord`
+    if (here && !['/', '/ro'].includes(here[0])) document.title = `${here[1]} | Bord`
   }, [here])
   useEffect(() => {
-    if (loc.pathname === '/en') useStore.setState({ lang: 'en' })
+    if (loc.pathname === '/ro') useStore.setState({ lang: 'ro' })
   }, [loc.pathname])
   const inMore = nav.slice(4).some(([to]) => to === loc.pathname)
   return (
@@ -55,14 +58,15 @@ export function App() {
         <main id="main" tabIndex={-1}>
           <Boundary key={loc.pathname} message={L('Ecranul acesta a dat eroare. Legătura cu mașina a rămas deschisă.', 'This screen failed. The link to the car is still open.')} retry={L('Încearcă din nou', 'Try again')}><Suspense fallback={<div className="page" />}><Routes>
             <Route path="/" element={<ConnectPage />} />
-            <Route path="/en" element={<ConnectPage />} />
-            <Route path="/bord" element={<DashboardPage />} />
-            <Route path="/diagnoza" element={<DiagnosePage />} />
-            <Route path="/senzori" element={<SensorsPage />} />
-            <Route path="/module" element={<ModulesPage />} />
-            <Route path="/inregistrari" element={<RecordingsPage />} />
-            <Route path="/consola" element={<ConsolePage />} />
-            <Route path="/setari" element={<SettingsPage />} />
+            <Route path="/ro" element={<ConnectPage />} />
+            {Object.entries(OLD).map(([from, to]) => <Route key={from} path={from} element={<Navigate to={to + loc.hash} replace />} />)}
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/diagnosis" element={<DiagnosePage />} />
+            <Route path="/sensors" element={<SensorsPage />} />
+            <Route path="/modules" element={<ModulesPage />} />
+            <Route path="/recordings" element={<RecordingsPage />} />
+            <Route path="/console" element={<ConsolePage />} />
+            <Route path="/settings" element={<SettingsPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes></Suspense></Boundary>
         </main>
@@ -97,7 +101,7 @@ function StatusStrip() {
       <span className="grow" />
       {status === 'ready' && <span className="rate" aria-hidden>{rate.toFixed(0)} {L('citiri/s', 'reads/s')}</span>}
       <button className="lang" lang={lang === 'ro' ? 'en' : 'ro'} onClick={() => useStore.setState({ lang: lang === 'ro' ? 'en' : 'ro' })}>{lang === 'ro' ? 'English' : 'Română'}</button>
-      <NavLink to="/setari" className="level" data-level={level}>{levels[level]}</NavLink>
+      <NavLink to="/settings" className="level" data-level={level}>{levels[level]}</NavLink>
     </div>
   )
 }

@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright'
-import { expect, test } from '@playwright/test'
+import { expect, test } from './ro'
 import { demo, open } from './helpers'
 
 for (const scheme of ['light', 'dark'] as const) {
@@ -28,7 +28,7 @@ test('the app opens without a network', async ({ page, context }) => {
   await page.evaluate(() => navigator.serviceWorker.ready)
   // When
   await context.setOffline(true)
-  await page.goto('/bord')
+  await page.goto('/dashboard')
   // Then
   await expect(page.getByTestId('widget').first()).toBeVisible()
 })

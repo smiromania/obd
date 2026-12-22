@@ -27,13 +27,47 @@ test('every sitemap page is indexable, unique and linked to its translation', as
 test('unknown addresses answer 404 and app screens stay out of the index', async ({ request }) => {
   // Given / When / Then
   expect((await request.get('/nu-exista')).status()).toBe(404)
-  expect(await (await request.get('/diagnoza')).text()).toContain('noindex')
+  expect(await (await request.get('/diagnosis')).text()).toContain('noindex')
   expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap: https://obd.ionelul.com/sitemap.xml')
 })
 
-test('the English address opens the app in English', async ({ page }) => {
+test('the app opens in English, in Romanian at /ro, and /en moves to the root', async ({ page }) => {
   // Given / When
   await page.goto('/en')
   // Then
+  await expect(page).toHaveURL(/:\d+\/$|\.com\/$/)
   await expect(page.getByRole('heading', { level: 1, name: 'Connect your car' })).toBeVisible()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await page.goto('/ro')
+  await expect(page.getByRole('heading', { level: 1, name: 'Conectează mașina' })).toBeVisible()
+})
+
+test('old Romanian and /en addresses lead to the new ones', async ({ request, page }) => {
+  // Given
+  const moved = { '/bord': '/dashboard', '/diagnoza': '/diagnosis', '/senzori': '/sensors', '/module': '/modules', '/inregistrari': '/recordings', '/consola': '/console', '/setari': '/settings', '/en/codes': '/codes', '/en/codes/p0420': '/codes/p0420', '/en/guide/safety': '/guide/safety', '/coduri': '/ro/coduri', '/ghid/siguranta': '/ro/ghid/siguranta' }
+  for (const [from, to] of Object.entries(moved)) {
+    // When
+    const res = await request.get(from, { maxRedirects: 0 })
+    // Then
+    expect(res.status(), from).toBe(301)
+    expect(new URL(res.headers().location, 'http://x').pathname, from).toBe(to)
+    expect((await request.get(to, { maxRedirects: 0 })).status(), to).toBe(200)
+  }
+  await page.goto('/bord#d=x')
+  await expect(page).toHaveURL(/\/dashboard#d=x$/)
+})
+
+test('dashboards made from templates follow the language, renamed ones keep their name', async ({ page }) => {
+  // Given
+  await page.addInitScript(() => {
+    const board = (id: string, name: string, template: string) => ({ id, name, template, skin: 'petrol', custom: {}, widgets: [] })
+    if (!localStorage.getItem('bord')) localStorage.setItem('bord', JSON.stringify({ state: { lang: 'ro', dashboards: [board('a', 'Zi de zi', 'zi-de-zi'), board('b', 'Duba mea', 'sport')], active: 'a' }, version: 1 }))
+  })
+  // When
+  await page.goto('/dashboard')
+  // Then
+  const names = page.getByRole('combobox').first().locator('option')
+  await expect(names).toHaveText(['Everyday', 'Duba mea'])
+  await page.getByRole('button', { name: 'Română' }).click()
+  await expect(names).toHaveText(['Zi de zi', 'Duba mea'])
 })

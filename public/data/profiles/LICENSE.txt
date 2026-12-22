@@ -1,0 +1,3 @@
+Vehicle signal definitions by the OBDb contributors, https://github.com/OBDb
+Licensed under CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+Changes: compacted field names, removed hidden signals and K-line commands.

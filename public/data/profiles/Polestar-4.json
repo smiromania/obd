@@ -1,0 +1,1 @@
+{"make":"Polestar","model":"4","ecus":[],"commands":[{"h":"D016","r":"1EC6EE80","p":"1D","t":"37","q":"22DD01","f":30,"w":[2027,2025],"c":[{"i":"POLESTAR4_TOT_DIST","n":"Total distance","p":"Trips","l":24,"hi":16777215,"u":"kilometers","k":"odometer"}]}]}

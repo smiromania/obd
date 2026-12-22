@@ -1,6 +1,8 @@
-import { spawn, type ChildProcess } from 'node:child_process'
+import { execFileSync, spawn, type ChildProcess } from 'node:child_process'
 import fs from 'node:fs'
 import net from 'node:net'
+import os from 'node:os'
+import path from 'node:path'
 import { Client, InMemoryTransport } from '@modelcontextprotocol/client'
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio'
 import { McpServer } from '@modelcontextprotocol/server'
@@ -180,4 +182,22 @@ describe('local program', () => {
     expect(code).toBe(1)
     expect(text).toContain('--wifi')
   })
+
+  it.skipIf(process.platform === 'win32')('installs from the npm package and starts by its name', async () => {
+    // Given
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bord-mcp-'))
+    open.push({ close: () => fs.rmSync(dir, { recursive: true, force: true }) })
+    execFileSync(process.execPath, ['scripts/build-npm.mjs'])
+    const pack = Object.values(JSON.parse(execFileSync('npm', ['pack', './packages/mcp', '--json', '--silent', '--pack-destination', dir], { encoding: 'utf8' })))[0] as { filename: string; files: { path: string }[] }
+    execFileSync('npm', ['install', '--prefix', dir, '--no-audit', '--no-fund', '--silent', path.join(dir, pack.filename)])
+    // When
+    const c = new Client({ name: 't', version: '1' })
+    await c.connect(new StdioClientTransport({ command: path.join(dir, 'node_modules/.bin/bord-mcp'), args: ['--demo', 'golf'] }))
+    open.push(c)
+    const info = await call(c, 'get_car_info')
+    // Then
+    expect(pack.files.map((f) => f.path).sort()).toEqual(['LICENSE', 'README.md', 'bord-mcp.mjs', 'licenses-mcp.md', 'package.json'])
+    expect(c.getServerVersion()?.version).toBe(JSON.parse(fs.readFileSync('packages/mcp/package.json', 'utf8')).version)
+    expect(info.data.brand).toBe('Volkswagen')
+  }, 60_000)
 })

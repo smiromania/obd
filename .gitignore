@@ -8,3 +8,7 @@ playwright-report/
 *.log
 .env*
 .dev.vars
+packages/mcp/bord-mcp.mjs
+packages/mcp/licenses-mcp.md
+packages/mcp/LICENSE
+*.tgz

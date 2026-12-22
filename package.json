@@ -17,6 +17,7 @@
     "test:e2e": "playwright test",
     "data:profiles": "node scripts/build-profiles.mjs",
     "data:dtc": "node scripts/build-dtc.mjs",
+    "build:npm": "node scripts/build-npm.mjs",
     "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {

@@ -1,0 +1,16 @@
+{
+  "name": "bord-mcp",
+  "version": "1.0.0",
+  "description": "MCP server that lets an AI assistant read your car through an ELM327 OBD2 adapter. Read-only.",
+  "license": "MIT",
+  "author": "Ionel Stefan",
+  "homepage": "https://obd.ionelul.com/guide/mcp",
+  "repository": { "type": "git", "url": "git+https://github.com/smiromania/obd.git", "directory": "packages/mcp" },
+  "bugs": "https://github.com/smiromania/obd/issues",
+  "keywords": ["mcp", "mcp-server", "model-context-protocol", "obd2", "elm327", "car", "diagnostics", "dtc"],
+  "type": "module",
+  "bin": { "bord-mcp": "bord-mcp.mjs" },
+  "files": ["bord-mcp.mjs", "licenses-mcp.md"],
+  "engines": { "node": ">=20" },
+  "publishConfig": { "access": "public" }
+}

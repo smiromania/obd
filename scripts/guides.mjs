@@ -70,9 +70,10 @@ const mcpEn = `<p class="lead">MCP lets an AI assistant such as Claude use Bord.
 <pre><code>claude mcp add --transport http bord https://obd.ionelul.com/mcp</code></pre>
 <ul>${mcpTools([['lookup_trouble_code', 'what a code means, its causes and symptoms'], ['search_car_profiles', 'car models with extra sensors'], ['list_car_sensors', 'sensor names, units and ranges'], ['check_command_safety', 'how the guard treats a command'], ['list_dashboard_options', 'templates, gauges and skins'], ['create_dashboard', 'a link that opens a finished dashboard']])}</ul>
 <h2>On your computer: reading the car</h2>
-<p>Download <a href="/bord-mcp.mjs" download>bord-mcp.mjs</a>. It needs Node.js 20 or newer. Try the simulated car first:</p>
-<pre><code>claude mcp add bord-car -- node /path/to/bord-mcp.mjs --demo duster</code></pre>
+<p>The program is on npm as <a href="https://www.npmjs.com/package/bord-mcp">bord-mcp</a>. It needs Node.js 20 or newer. Try the simulated car first:</p>
+<pre><code>claude mcp add bord-car -- npx -y bord-mcp --demo duster</code></pre>
 <p>For a real adapter, replace <code>--demo duster</code> with <code>--wifi 192.168.0.10:35000</code>, or on macOS and Linux with <code>--serial /dev/cu.OBDII</code>. On Windows only Wi-Fi adapters work here. Close the Bord tab first: an adapter accepts one program at a time.</p>
+<p>Without npm, download <a href="/bord-mcp.mjs" download>bord-mcp.mjs</a> and start it with <code>node bord-mcp.mjs</code> and the same options.</p>
 <ul>${mcpTools([['get_car_info', 'protocol, adapter, battery and brand'], ['read_trouble_codes', 'codes, saved conditions and emission tests'], ['read_sensors', 'live values'], ['scan_modules', 'every module on a CAN car, only while parked']])}</ul>
 <h2>What it cannot do</h2>
 <p>The local program only reads. It has no command for clearing codes, writing or moving parts, and the assistant cannot choose another adapter address. It has been tested with simulated adapters, not yet on a real car.</p>
@@ -86,9 +87,10 @@ const mcpRo = `<p class="lead">MCP lasă un asistent AI, de exemplu Claude, să 
 <pre><code>claude mcp add --transport http bord https://obd.ionelul.com/mcp</code></pre>
 <ul>${mcpTools([['lookup_trouble_code', 'ce înseamnă un cod, cauze și simptome'], ['search_car_profiles', 'modele cu senzori proprii'], ['list_car_sensors', 'numele, unitățile și limitele senzorilor'], ['check_command_safety', 'cum tratează gardul o comandă'], ['list_dashboard_options', 'șabloane, indicatoare și aspecte'], ['create_dashboard', 'un link care deschide un bord gata făcut']])}</ul>
 <h2>Pe calculatorul tău: citirea mașinii</h2>
-<p>Descarcă <a href="/bord-mcp.mjs" download>bord-mcp.mjs</a>. Are nevoie de Node.js 20 sau mai nou. Încearcă întâi mașina simulată:</p>
-<pre><code>claude mcp add bord-car -- node /calea/spre/bord-mcp.mjs --demo duster</code></pre>
+<p>Programul e pe npm, sub numele <a href="https://www.npmjs.com/package/bord-mcp">bord-mcp</a>. Are nevoie de Node.js 20 sau mai nou. Încearcă întâi mașina simulată:</p>
+<pre><code>claude mcp add bord-car -- npx -y bord-mcp --demo duster</code></pre>
 <p>Pentru un adaptor real, înlocuiește <code>--demo duster</code> cu <code>--wifi 192.168.0.10:35000</code> sau, pe macOS și Linux, cu <code>--serial /dev/cu.OBDII</code>. Pe Windows merg aici doar adaptoarele Wi-Fi. Închide întâi fila Bord: adaptorul acceptă un singur program odată.</p>
+<p>Fără npm, descarcă <a href="/bord-mcp.mjs" download>bord-mcp.mjs</a> și pornește-l cu <code>node bord-mcp.mjs</code> și aceleași opțiuni.</p>
 <ul>${mcpTools([['get_car_info', 'protocol, adaptor, baterie și marcă'], ['read_trouble_codes', 'coduri, condițiile salvate și testele de emisii'], ['read_sensors', 'valori curente'], ['scan_modules', 'toate modulele de pe o mașină cu CAN, doar pe loc']])}</ul>
 <h2>Ce nu poate face</h2>
 <p>Programul local doar citește. Nu are comenzi pentru ștergerea codurilor, scriere sau mișcarea pieselor, iar asistentul nu poate alege altă adresă de adaptor. A fost testat cu adaptoare simulate, încă nu pe o mașină reală.</p>

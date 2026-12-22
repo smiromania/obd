@@ -32,11 +32,11 @@ Every command goes through `src/core/guard.ts`, including those typed in the con
 AI assistants can use Bord over MCP. Setup: https://obd.ionelul.com/guide/mcp
 
 - `https://obd.ionelul.com/mcp`: trouble codes, sensors, command safety and dashboard links. No access to any car. Code in `src/mcp/worker.ts`.
-- `bord-mcp.mjs`: a local program that reads a car through a Wi-Fi or serial adapter. It cannot write. Code in `src/mcp/local.ts`.
+- [`bord-mcp`](https://www.npmjs.com/package/bord-mcp) on npm: a local program that reads a car through a Wi-Fi or serial adapter. It cannot write. Code in `src/mcp/local.ts`.
 
 ```
 claude mcp add --transport http bord https://obd.ionelul.com/mcp
-claude mcp add bord-car -- node bord-mcp.mjs --demo duster
+claude mcp add bord-car -- npx -y bord-mcp --demo duster
 ```
 
 ## Development

@@ -74,6 +74,48 @@ export function profileSignals(p: Profile, year: number | null): Signal[] {
   return out
 }
 
+const m = (id: string, ro: string, en: string, short: string, unit: string, min: number, max: number, digits: number, extra: Partial<Signal> = {}): Signal => ({
+  id: 'm:' + id, name: { ro, en }, short, unit, min, max, digits, group: 'profile', every: 1, source: { kind: 'calc', deps: [], fn: () => null }, ...extra,
+})
+
+/** Readings that only vehicle profiles provide. They stay empty until a matching profile is active. */
+export const METRICS: Signal[] = [
+  m('stateOfCharge', 'Încărcare baterie tracțiune', 'Traction battery charge', 'SOC', '%', 0, 100, 1, { low: true, warn: 20, crit: 10 }),
+  m('stateOfHealth', 'Sănătate baterie tracțiune', 'Traction battery health', 'SOH', '%', 0, 100, 1),
+  m('tractionBatteryVoltage', 'Tensiune baterie tracțiune', 'Traction battery voltage', 'HV V', 'V', 200, 450, 0),
+  m('tractionBatteryCurrent', 'Curent baterie tracțiune', 'Traction battery current', 'HV A', 'A', -200, 400, 0),
+  m('electricRange', 'Autonomie electrică', 'Electric range', 'RANGE', 'km', 0, 500, 0),
+  m('engineOilTemperature', 'Temperatură ulei (profil)', 'Oil temperature (profile)', 'OIL', '°C', 40, 150, 0, { warn: 125, crit: 140 }),
+  m('transmissionFluidTemperature', 'Temperatură cutie de viteze', 'Transmission temperature', 'TFT', '°C', 20, 150, 0, { warn: 110, crit: 125 }),
+  m('gear', 'Treaptă de viteză', 'Gear', 'GEAR', '', 0, 9, 0),
+  m('frontLeftTirePressure', 'Anvelopă stânga față', 'Front left tire', 'FL', 'bar', 0, 4, 1, { low: true, warn: 1.9, crit: 1.6 }),
+  m('frontRightTirePressure', 'Anvelopă dreapta față', 'Front right tire', 'FR', 'bar', 0, 4, 1, { low: true, warn: 1.9, crit: 1.6 }),
+  m('rearLeftTirePressure', 'Anvelopă stânga spate', 'Rear left tire', 'RL', 'bar', 0, 4, 1, { low: true, warn: 1.9, crit: 1.6 }),
+  m('rearRightTirePressure', 'Anvelopă dreapta spate', 'Rear right tire', 'RR', 'bar', 0, 4, 1, { low: true, warn: 1.9, crit: 1.6 }),
+  m('distanceToService', 'Distanță până la revizie', 'Distance to service', 'SERV', 'km', 0, 30000, 0),
+  m('odometer', 'Kilometraj (profil)', 'Odometer (profile)', 'ODO', 'km', 0, 999999, 0),
+]
+
+const TO_METRIC: Record<string, Record<string, number>> = { bar: { bar: 1, kPa: 0.01, psi: 0.0689476 }, km: { km: 1, mi: 1.60934 } }
+
+/** Points each generic reading at the first confirmed signal the profile offers for it. */
+export function resolveMetrics(p: Profile, signals: Signal[]): Signal[] {
+  const byId = new Map(signals.map((s) => [s.id, s]))
+  const best = new Map<string, Signal>()
+  for (const c of p.commands) for (const s of c.c) {
+    const sig = byId.get('x:' + s.i)
+    if (s.k && sig && (!best.has(s.k) || (best.get(s.k)!.unverified && !sig.unverified))) best.set(s.k, sig)
+  }
+  return METRICS.map((g) => {
+    const hit = best.get(g.id.slice(2))
+    if (hit?.source.kind !== 'ecu') return g
+    const factor = hit.unit === g.unit ? 1 : TO_METRIC[g.unit]?.[hit.unit]
+    if (factor === undefined) return g
+    const { decode } = hit.source
+    return { ...g, every: hit.every, unverified: hit.unverified, source: { ...hit.source, decode: (b: number[]) => { const v = decode(b); return v === null ? null : v * factor } } }
+  })
+}
+
 export interface CustomSignal {
   id: string
   name: string

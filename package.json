@@ -8,18 +8,19 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node scripts/build-sw.mjs",
-    "preview": "vite preview --port 4173 --strictPort",
+    "build": "tsc --noEmit && vite build && node scripts/build-pages.mjs && node scripts/build-sw.mjs",
+    "preview": "wrangler dev --port 4327",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "data:profiles": "node scripts/build-profiles.mjs",
     "data:dtc": "node scripts/build-dtc.mjs",
-    "deploy": "wrangler deploy"
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "@fontsource/b612": "^5.3.1",
+    "@fontsource/b612-mono": "^5.3.1",
     "@fontsource/barlow": "^5.3.1",
     "@fontsource/barlow-semi-condensed": "^5.3.1",
     "@phosphor-icons/react": "^2.1.10",

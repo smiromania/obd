@@ -107,7 +107,11 @@ export class ElmLink {
   private receive(text: string) {
     this.buffer += text.replaceAll('\0', '')
     if (this.resync) {
-      if (this.buffer.includes('>')) this.release()
+      // The late answer and the interrupt can each bring a prompt, so wait for silence after the last one.
+      if (this.buffer.includes('>')) {
+        clearTimeout(this.timer)
+        this.timer = setTimeout(() => this.release(), 120)
+      }
       return
     }
     if (!this.current) {

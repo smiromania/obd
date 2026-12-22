@@ -50,6 +50,8 @@ export class SerialTransport extends Base {
     return new SerialTransport(port, baud, bluetooth)
   }
 
+  clone = () => new SerialTransport(this.port, this.baud, this.kind === 'bluetooth')
+
   async open() {
     await this.port.open({ baudRate: this.baud, bufferSize: 4096 })
     void this.pump()
@@ -124,6 +126,8 @@ export class BleTransport extends Base {
     const device = await navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices: BLE_SERVICES })
     return new BleTransport(device)
   }
+
+  clone = () => new BleTransport(this.device)
 
   private onValue = (e: Event) => {
     const v = (e.target as BluetoothRemoteGATTCharacteristic).value

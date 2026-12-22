@@ -31,7 +31,7 @@ export class LiveStore {
   vehicle: Vehicle = { fuel: 'petrol', displacement: 1600, redline: 6500, fuelPrice: 7.5 }
   trip = emptyTrip()
   extremes = new Map<string, { min: number; max: number; sum: number; n: number }>()
-  onSample?: (id: string, p: Point) => void
+  readonly listeners = new Set<(id: string, p: Point) => void>()
   private lastSpeed?: Point
 
   get = (id: string): number | null => {
@@ -81,7 +81,7 @@ export class LiveStore {
       e.sum += v
       e.n++
     } else this.extremes.set(id, { min: v, max: v, sum: v, n: 1 })
-    this.onSample?.(id, p)
+    this.listeners.forEach((f) => f(id, p))
     this.subs.get(id)?.forEach((f) => f())
   }
 

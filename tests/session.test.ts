@@ -20,7 +20,7 @@ afterEach(async () => {
 })
 
 describe('session', () => {
-  it.each([['duster', 6, 'UU1HSDCW5J0123456'], ['golf', 6, 'WVWZZZAUZGW123456'], ['astra', 3, 'W0L0TGF4835123456'], ['kona', 6, 'KMHK381GFLU123456']])(
+  it.each([['duster', 6, 'UU1HSDCW5J0123456'], ['golf', 6, 'WVWZZZAUZGW123456'], ['astra', 3, 'W0L0TGF4835123456'], ['kona', 6, 'KMHK381GFMU123456']])(
     'connects to %s and reads the VIN',
     async (id, protocol, vin) => {
       // Given / When

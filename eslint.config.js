@@ -9,5 +9,5 @@ export default ts.config(
   ...ts.configs.recommended,
   { files: ['src/**/*.{ts,tsx}'], plugins: { 'react-hooks': hooks }, rules: hooks.configs['recommended-latest']?.rules ?? hooks.configs.recommended.rules, languageOptions: { globals: globals.browser } },
   { files: ['scripts/**', 'public/*.mjs', '*.js'], languageOptions: { globals: globals.node } },
-  { files: ['public/sw.js'], languageOptions: { globals: globals.serviceworker } },
+  { files: ['scripts/sw.js'], languageOptions: { globals: globals.serviceworker } },
 )

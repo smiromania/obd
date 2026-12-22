@@ -1,7 +1,7 @@
 import { checkBusLines, ElmError, ElmLink, type LogEntry } from './elm'
 import { fromHex, is29, isCan, parseLines, toHex, type Message } from './frames'
 import { assess, classify, GuardError, normalize, type CarState, type Permit, type SafetyLevel, type Verdict } from './guard'
-import { parseKwpDtcs, parseObdDtcs, parseReadiness, parseText, parseUdsDtcs, type Dtc, type Readiness } from './dtc'
+import { dtcFromBytes, parseKwpDtcs, parseObdDtcs, parseReadiness, parseText, parseUdsDtcs, type Dtc, type Readiness } from './dtc'
 import { getSignal, PID_LEN } from './signals'
 import type { Transport } from './transport'
 
@@ -424,7 +424,6 @@ export class Session {
     }
     const head = await get(2)
     if (!head || head.length < 2 || (!head[0] && !head[1])) return null
-    const { dtcFromBytes } = await import('./dtc')
     const values: FreezeFrame['values'] = []
     for (const id of ['rpm', 'speed', 'load', 'coolant', 'iat', 'map', 'maf', 'throttle', 'stft1', 'ltft1', 'timing', 'rail', 'runtime', 'ecuVoltage']) {
       const s = getSignal(id)

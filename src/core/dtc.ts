@@ -102,9 +102,9 @@ export function parseReadiness(b: number[]): Readiness {
 const YEARS = 'ABCDEFGHJKLMNPRSTVWXY123456789'
 const WMI: [RegExp, string][] = [
   [/^UU1/, 'Dacia'], [/^(VF1|VF2|X7L|VNV|8A1|93Y|MEE)/, 'Renault'], [/^(WVW|WV1|WV2|3VW|1VW|WVG|9BW|LSV)/, 'Volkswagen'],
-  [/^(WAU|TRU|WA1)/, 'Audi'], [/^TMB/, 'Skoda'], [/^(VSS)/, 'Seat'], [/^(WBA|WBS|WBY|5UX|4US|WBX)/, 'BMW'], [/^WMW/, 'MINI'],
-  [/^(WDB|WDD|WDC|WDF|W1K|W1N|4JG|WEB)/, 'Mercedes-Benz'], [/^WME/, 'smart'], [/^(W0L|W0V|VXK|VXE)/, 'VauxhallOpel'],
-  [/^(WF0|1FA|1FT|1FM|NM0|3FA|SFA|MAJ|2FM)/, 'Ford'], [/^(VF3|VR3|8AD)/, 'Peugeot'], [/^(VF7|VR7)/, 'Citroen'], [/^VR1/, 'DS'],
+  [/^(WAU|TRU|WA1)/, 'Audi'], [/^TMB/, 'Škoda'], [/^(VSS)/, 'Seat'], [/^(WBA|WBS|WBY|5UX|4US|WBX)/, 'BMW'], [/^WMW/, 'MINI'],
+  [/^(WDB|WDD|WDC|WDF|W1K|W1N|4JG|WEB)/, 'Mercedes-Benz'], [/^WME/, 'Smart'], [/^(W0L|W0V|VXK|VXE)/, 'Opel / Vauxhall'],
+  [/^(WF0|1FA|1FT|1FM|NM0|3FA|SFA|MAJ|2FM)/, 'Ford'], [/^(VF3|VR3|8AD)/, 'Peugeot'], [/^(VF7|VR7)/, 'Citroën'], [/^VR1/, 'DS'],
   [/^(ZFA|ZFC|3C3)/, 'Fiat'], [/^ZAR/, 'Alfa Romeo'], [/^(JT|SB1|4T|5T|2T|VNK|NMT|7MU)/, 'Toyota'], [/^(JTH|JTJ|2T2)/, 'Lexus'],
   [/^(JHM|SHH|SHS|1HG|2HG|5J6|19X|JHL)/, 'Honda'], [/^(JN|SJN|1N4|1N6|3N1|5N1|VSK|VWA)/, 'Nissan'],
   [/^(KMH|TMA|NLH|5NP|KM8|MAL)/, 'Hyundai'], [/^(KNA|KND|U5Y|U6Y|5XY|KNE)/, 'Kia'], [/^(JMZ|JM1|JM3|3MZ)/, 'Mazda'],

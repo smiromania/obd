@@ -11,9 +11,10 @@ fs.mkdirSync(out, { recursive: true })
 fs.mkdirSync(cache, { recursive: true })
 
 const MAKES = ['Alfa-Romeo', 'Aston-Martin', 'Land-Rover', 'Mercedes-Benz', 'Rolls-Royce', 'Great-Wall', 'Lynk-&-Co', 'Lynk-Co', 'DS-Automobiles']
+const NAMES = { 'Mercedes-Benz': 'Mercedes-Benz', FIAT: 'Fiat', SEAT: 'Seat', INFINITI: 'Infiniti', VauxhallOpel: 'Opel / Vauxhall', NissanInfiniti: 'Nissan / Infiniti', smart: 'Smart', Citroen: 'Citroën', Skoda: 'Škoda' }
 const split = (name) => {
   const make = MAKES.find((m) => name === m || name.startsWith(m + '-')) ?? name.split('-')[0]
-  return [make.replaceAll('-', ' ').replace('Mercedes Benz', 'Mercedes-Benz'), name.slice(make.length + 1).replaceAll('-', ' ')]
+  return [NAMES[make] ?? make.replaceAll('-', ' '), name.slice(make.length + 1).replaceAll('-', ' ')]
 }
 
 async function load(name) {

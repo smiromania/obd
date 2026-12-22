@@ -67,11 +67,12 @@ export const SIM_CARS: SimCar[] = [
     stored: [[0x01, 0x30], [0x03, 0x01], [0x11, 0x05], [0x01, 0x35]], pending: [], modules: [],
   },
   {
-    id: 'kona', name: 'Hyundai Kona Electric', detail: { ro: 'Electrică, 2020, baterie de tracțiune', en: 'Electric, 2020, traction battery' }, profile: 'Hyundai-Kona', year: 2020,
-    fuel: 'ev', protocol: 6, adapter: 'ELM327 v2.2', vin: 'KMHK381GFLU123456', maxRpm: 0,
+    id: 'kona', name: 'Hyundai Kona Electric', detail: { ro: 'Electrică, 2021, baterie și anvelope', en: 'Electric, 2021, battery and tires' }, profile: 'Hyundai-Kona', year: 2021,
+    fuel: 'ev', protocol: 6, adapter: 'ELM327 v2.2', vin: 'KMHK381GFMU123456', maxRpm: 0,
     pids: [0x01, 0x0d, 0x1c, 0x1f, 0x21, 0x30, 0x31, 0x33, 0x42, 0x46, 0x5b],
     stored: [], pending: [],
-    modules: [{ tx: '7E4', rx: '7EC', dids: { F187: txt('36601-0E260'), F197: txt('BMS') }, dtcs: [] }],
+    modules: [{ tx: '7E4', rx: '7EC', dids: { F187: txt('36601-0E260'), F197: txt('BMS') }, dtcs: [] },
+      { tx: '7A0', rx: '7A8', dids: { F197: txt('TPMS'), C00B: [0xff, 0xff, 0, 0, 180, 74, 0, 0, 181, 75, 0, 0, 178, 73, 0, 0, 151, 73] }, dtcs: [[0x57, 0x04, 0x00, 0x08]] }],
   },
 ]
 

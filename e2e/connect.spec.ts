@@ -89,4 +89,5 @@ test('an insecure address moves to https', async ({ page }) => {
   // Then
   await moved
   await expect(page).toHaveURL('https://obd.test/ro')
+  await page.unrouteAll({ behavior: 'ignoreErrors' })
 })

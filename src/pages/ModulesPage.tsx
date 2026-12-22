@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react'
 import { exclusive } from '../app/connection'
 import { errorText } from '../app/reasons'
 import { useL, useRuntime, useStore } from '../app/store'
+import { writeVerified } from '../core/ddt'
 import { ElmError } from '../core/elm'
 import { fromHex, toHex } from '../core/frames'
 import { classify, normalize } from '../core/guard'
@@ -9,6 +10,7 @@ import { NegativeResponse, targetKey, type AuditEntry, type ModuleInfo, type Tar
 import { Link } from 'react-router-dom'
 import { NeedCar } from '../ui/NeedCar'
 import { Dialog, Field, HoldButton, Notice } from '../ui/ui'
+import { DdtPanel } from './DdtPanel'
 import { moduleName, SafetyChecks, useChecksPass } from './DiagnosePage'
 
 const ascii = (b: number[]) => b.map((c) => (c >= 32 && c < 127 ? String.fromCharCode(c) : '·')).join('')
@@ -103,9 +105,10 @@ export function ModulesPage() {
           )}
         </section>
       </div>
-      <Audit list={audit} onRestore={(x) => { setWrite({ did: x.command.slice(2, 6), value: spaced(x.before!), target: list.find((m) => targetKey(m.target) === x.target)!.target }) }} can={(x) => level === 'expert' && x.command.startsWith('2E') && !!x.before && x.result === 'OK' && list.some((m) => targetKey(m.target) === x.target)} />
+      <DdtPanel fallback={mod.target} />
+      <Audit list={audit} onRestore={(x) => { setWrite({ did: x.command.startsWith('3B') ? x.command.slice(2, 4) : x.command.slice(2, 6), value: spaced(x.before!), target: list.find((m) => targetKey(m.target) === x.target)!.target }) }} can={(x) => level === 'expert' && /^(2E|3B)/.test(x.command) && !!x.before && x.result === 'OK' && list.some((m) => targetKey(m.target) === x.target)} />
       <Dialog open={!!write} onClose={() => setWrite(null)} title={L(`Schimbă ${write?.did}`, `Change ${write?.did}`)}>
-        {write && <WriteBody w={write} onDone={(did) => { setWrite(null); void read([did]) }} />}
+        {write && <WriteBody w={write} onDone={(did) => { setWrite(null); if (did.length === 4) void read([did]) }} />}
       </Dialog>
     </div>
   )
@@ -119,17 +122,14 @@ function WriteBody({ w, onDone }: { w: { did: string; value: string; target: Tar
   const hex = normalize(value)
   const [current] = useState(normalize(w.value))
   const valid = /^([0-9A-F]{2})+$/.test(hex) && hex.length === current.length
-  const cmd = '2E' + w.did + (valid ? hex : current)
+  const cmd = (w.did.length === 2 ? '3B' : '2E') + w.did + (valid ? hex : current)
   const ok = useChecksPass(cmd)
   const run = async () => {
     setBusy(true)
     setError('')
     try {
       await exclusive(async (s) => {
-        s.permit(cmd, w.target)
-        await s.query(w.target, cmd)
-        // A positive answer is not proof, so the value is read back.
-        const back = toHex((await s.query(w.target, '22' + w.did)).slice(3))
+        const back = await writeVerified(s, w.target, cmd)
         if (back !== hex) throw new Error(L(`Modulul a acceptat, dar acum raportează ${spaced(back)}.`, `The module accepted it but now reports ${spaced(back)}.`))
       })
       onDone(w.did)

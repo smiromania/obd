@@ -4,8 +4,12 @@ import { demo, open } from './helpers'
 test('dragging and resizing move a gauge, undo brings it back', async ({ page }) => {
   // Given
   await demo(page)
+  const board = page.locator('.board')
+  const wide = (await board.boundingBox())!.width
   await page.getByRole('button', { name: 'Editează' }).first().click()
   const w = page.getByTestId('widget').last()
+  await expect.poll(async () => (await board.boundingBox())!.width).toBeLessThan(wide)
+  await w.hover()
   const before = (await w.boundingBox())!
   // When
   await page.mouse.move(before.x + 30, before.y + 20)

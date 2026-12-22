@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Targets><Target Name="BCM simulat XML">
+  <AutoIdents><AutoIdent DiagVersion="8" Supplier="SIM" Soft="1001" Version="0999"/></AutoIdents>
+  <CAN BaudRate="500000"><SendId><CANId Value="1861"/></SendId><ReceiveId><CANId Value="1893"/></ReceiveId></CAN>
+  <Requests><Request Name="Citire">
+    <Sent><SentBytes>220A20</SentBytes></Sent>
+    <Received MinBytes="6"><DataItem Name="Întârziere lumini" FirstByte="5"/><DataItem Name="Lumini de zi" FirstByte="4"/></Received>
+  </Request><Request Name="Scriere">
+    <Sent><SentBytes>2E0A20000000</SentBytes><DataItem Name="Lumini de zi" FirstByte="4"/></Sent>
+  </Request></Requests>
+  <Data Name="Întârziere lumini"><Bits count="16"><Scaled Step="0.1" Format="0.0" Unit="s"/></Bits></Data>
+  <Data Name="Lumini de zi"><Bits count="1"><List><Item Value="0" Text="oprite"/><Item Value="1" Text="pornite"/></List></Bits></Data>
+</Target></Targets>

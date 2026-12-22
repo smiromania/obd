@@ -7,6 +7,7 @@ Bord digital și diagnoză auto în browser, prin adaptoare OBD2 (ELM327, STN). 
 - Bord configurabil: 16 tipuri de indicatoare, 21 de șabloane, 10 aspecte, culori proprii, ecran complet, mod oglindă, link de partajare.
 - Diagnoză: erori memorate, în așteptare și permanente, condițiile de la apariție, pregătirea pentru emisii, testele interne ale motorului, scanarea modulelor pe CAN.
 - Senzori standard, profiluri pentru peste 700 de modele, senzori proprii cu formulă, import de liste Torque.
+- Fișiere de calculator în format ddt4all (JSON, XML, ZIP), aduse de utilizator: parametri cu nume, scriere doar pe biții parametrului, numai dacă versiunea se potrivește sau este confirmată.
 - Înregistrări cu export CSV, consolă, ascultarea magistralei CAN.
 - Funcționează fără internet după prima deschidere. Interfață în română și engleză.
 
@@ -40,6 +41,7 @@ npm run deploy       # build și publicare pe Cloudflare
 
 ## Date și licențe
 
+- `tests/fixtures/ddt-vectors.json` conține valori aleatorii calculate cu ddt4all, ca referință pentru teste. Aplicația nu include cod sau baze de date din ddt4all.
 - Profilurile din `public/data/profiles` provin de la contribuitorii [OBDb](https://github.com/OBDb), licență CC BY-SA 4.0, convertite în alt format.
 - Descrierile codurilor din `public/data/dtc` provin din [OBDex](https://github.com/foerbsnavi/OBDex), CC0.
 - Fonturile Barlow, B612 și DSEG au licența SIL Open Font License.

@@ -9,6 +9,9 @@ interface SimModule {
   dids: Record<string, number[]>
   dtcs: number[][]
   kwp?: boolean
+  /** Takes writes only in the extended session. */
+  locked?: boolean
+  session?: number
 }
 export interface SimCar {
   id: string
@@ -43,7 +46,7 @@ export const SIM_CARS: SimCar[] = [
       { tx: '742', rx: '762', dids: { F187: txt('488106815R'), F197: txt('EPS') }, dtcs: [] },
       { tx: '743', rx: '763', dids: { F187: txt('248107639R'), F197: txt('CLUSTER') }, dtcs: [] },
       { tx: '744', rx: '764', dids: { F187: txt('275100412R'), F197: txt('CLIMATE') }, dtcs: [] },
-      { tx: '745', rx: '765', dids: { F187: txt('284B17821R'), F197: txt('BCM'), '0A10': [0x01], '0A11': [0x1e] }, dtcs: [[0xc1, 0x40, 0x00, 0x08]] },
+      { tx: '745', rx: '765', dids: { F187: txt('284B17821R'), F197: txt('BCM'), '0A10': [0x01], '0A11': [0x1e], '0A20': [0xa5, 0x01, 0x2c], F1A0: [8], F18A: txt('SIM'), F194: txt('1001'), F195: txt('0203') }, dtcs: [[0xc1, 0x40, 0x00, 0x08]], locked: true },
       { tx: '752', rx: '772', dids: { F187: txt('985104120R'), F197: txt('AIRBAG') }, dtcs: [], kwp: true },
     ],
   },
@@ -366,7 +369,8 @@ export class SimTransport implements Transport {
     const did = toHex(req.slice(1, 3))
     switch (svc) {
       case 0x3e: return [[0x7e, 0]]
-      case 0x10: return [[0x50, sub, 0, 0x32, 1, 0xf4]]
+      case 0x10: m.session = sub
+        return [[0x50, sub, 0, 0x32, 1, 0xf4]]
       case 0x22: {
         if (m.tx === '7E4' && did === '0101') return [[0x62, 1, 1, ...this.bms()]]
         return m.dids[did] ? [[0x62, ...req.slice(1, 3), ...m.dids[did]]] : no(0x31)
@@ -381,6 +385,8 @@ export class SimTransport implements Transport {
         return [[0x54]]
       case 0x2e:
         if (!m.dids[did] || did.startsWith('F1')) return no(0x31)
+        // Like most body modules, this one only takes writes in the extended session.
+        if (m.locked && m.session !== 3) return no(0x7f)
         m.dids[did] = req.slice(3)
         return [[0x6e, ...req.slice(1, 3)]]
       case 0x31: case 0x2f: case 0x11: return no(0x33)

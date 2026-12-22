@@ -1,0 +1,16 @@
+{
+  "ecuname": "BCM simulat",
+  "obd": { "protocol": "CAN", "send_id": "745", "recv_id": "765", "funcaddr": "26" },
+  "autoidents": [{ "diagversion": "8", "supplier": "SIM", "soft": "1001", "version": "0203" }],
+  "devices": [],
+  "data": {
+    "Lumini de zi": { "bitscount": 1, "lists": { "0": "oprite", "1": "pornite" } },
+    "Mod închidere": { "bitscount": 2, "lists": { "0": "manual", "1": "automat", "2": "la 10 km/h" } },
+    "Întârziere lumini": { "bitscount": 16, "bytescount": 2, "scaled": true, "step": 0.1, "format": "0.0", "unit": "s" }
+  },
+  "requests": [
+    { "name": "Citire confort", "sentbytes": "220A20", "receivebyte_dataitems": { "Lumini de zi": { "firstbyte": 4 }, "Mod închidere": { "firstbyte": 4, "bitoffset": 1 }, "Întârziere lumini": { "firstbyte": 5 } } },
+    { "name": "Scriere confort", "sentbytes": "2E0A20000000", "sendbyte_dataitems": { "Lumini de zi": { "firstbyte": 4 }, "Mod închidere": { "firstbyte": 4, "bitoffset": 1 } } },
+    { "name": "Scriere serie", "sentbytes": "2EF19000", "sendbyte_dataitems": { "Lumini de zi": { "firstbyte": 4 } } }
+  ]
+}

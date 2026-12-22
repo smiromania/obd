@@ -99,6 +99,7 @@ describe('guarded commands', () => {
     const audit = vi.fn()
     session.onAudit = audit
     const t = { tx: '745', rx: '765' }
+    await session.request(t, '1003')
     // When
     session.permit('2E0A1000', t)
     await session.request(t, '2E0A1000')

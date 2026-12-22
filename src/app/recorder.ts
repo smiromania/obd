@@ -1,3 +1,4 @@
+import { unitLabel } from '../core/units'
 import { live } from './connection'
 import { getSignal } from '../core/signals'
 import type { Point } from '../core/live'
@@ -100,7 +101,7 @@ export function toCsv(meta: { start: number }, series: Record<string, Point[]>, 
   const head = lang === 'ro' ? 'secunde,ora,senzor,valoare,unitate' : 'seconds,time,sensor,value,unit'
   return [head, ...rows.map((r) => {
     const s = getSignal(r.id)
-    return [((r.t - meta.start) / 1000).toFixed(3), new Date(r.t).toISOString(), cell(s?.name[lang] ?? r.id), Number(r.v.toFixed(4)), s?.unit ?? ''].join(',')
+    return [((r.t - meta.start) / 1000).toFixed(3), new Date(r.t).toISOString(), cell(s?.name[lang] ?? r.id), Number(r.v.toFixed(4)), unitLabel(s?.unit ?? '', 'metric')].join(',')
   })].join('\n')
 }
 

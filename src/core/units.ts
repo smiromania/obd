@@ -17,7 +17,13 @@ const IMPERIAL: Record<string, Conv> = {
   'L/100km': { to: 'mpg', f: (v) => (v > 0 ? 235.215 / v : 0) },
 }
 
-export const unitLabel = (unit: string, system: UnitSystem) => (system === 'imperial' && IMPERIAL[unit]?.to) || unit
+export type Currency = 'EUR' | 'RON'
+/** Label and usual fuel price per liter, used until the driver enters their own. */
+export const CURRENCIES: Record<Currency, { label: string; price: number }> = { EUR: { label: '€', price: 1.6 }, RON: { label: 'lei', price: 7.5 } }
+let money: Currency = 'EUR'
+export const setCurrency = (c: Currency) => void (money = c)
+
+export const unitLabel = (unit: string, system: UnitSystem) => unit === 'money' ? CURRENCIES[money].label : (system === 'imperial' && IMPERIAL[unit]?.to) || unit
 export const convert = (v: number, unit: string, system: UnitSystem) =>
   system === 'imperial' && IMPERIAL[unit] ? IMPERIAL[unit].f(v) : v
 

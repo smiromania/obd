@@ -1,3 +1,4 @@
+import { unitLabel } from '../core/units'
 import { useMemo, useState } from 'react'
 import { MagnifyingGlass } from '@phosphor-icons/react'
 import { session } from '../app/connection'
@@ -70,7 +71,7 @@ export function SensorPicker({ onPick, chosen = [] }: { onPick: (id: string) => 
       <SensorFilters s={s} />
       <ul>
         {s.list.map((x) => (
-          <li key={x.id}><button onClick={() => onPick(x.id)} aria-pressed={chosen.includes(x.id)}><span>{x.name[lang]}</span><small>{x.unit}{x.unverified && L(' neconfirmat', ' unconfirmed')}</small></button></li>
+          <li key={x.id}><button onClick={() => onPick(x.id)} aria-pressed={chosen.includes(x.id)}><span>{x.name[lang]}</span><small>{unitLabel(x.unit, 'metric')}{x.unverified && L(' neconfirmat', ' unconfirmed')}</small></button></li>
         ))}
       </ul>
       {!s.total && <p className="note">{L('Niciun senzor găsit. Schimbă căutarea sau alege profilul mașinii în Setări.', 'No sensor found. Change the search or pick your car profile in Settings.')}</p>}

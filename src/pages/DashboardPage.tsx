@@ -1,3 +1,4 @@
+import { unitLabel } from '../core/units'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowCounterClockwise, CornersOut, DotsThree, FlipHorizontal, PencilSimple, Plus, Record as RecordIcon, SquaresFour, Stop } from '@phosphor-icons/react'
 import { live } from '../app/connection'
@@ -300,7 +301,7 @@ function WidgetForm({ w, skin, onChange, onRemove, onClose }: { w: Widget; skin:
             {w.kind === 'graph' && <Field label={L('Interval', 'Time span')}>{(id) => <select id={id} value={w.opts.seconds ?? 60} onChange={(e) => opt({ seconds: Number(e.target.value) })}>{[15, 30, 60, 120, 300].map((n) => <option key={n} value={n}>{n} s</option>)}</select>}</Field>}
             <Field label={L('Culoare', 'Colour')}>{(id) => <input id={id} type="color" value={w.opts.color ?? resolveSkin(skin.skin, skin.custom).needle} onChange={(e) => opt({ color: e.target.value })} />}</Field>
           </div>
-          <p className="note">{L('Limitele sunt în unități metrice.', 'Limits are in metric units.')} {s?.unit}</p>
+          <p className="note">{L('Limitele sunt în unități metrice.', 'Limits are in metric units.')} {unitLabel(s?.unit ?? '', 'metric')}</p>
         </>
       )}
       <div className="actions"><button className="danger" onClick={onRemove}>{L('Scoate indicatorul', 'Remove gauge')}</button></div>

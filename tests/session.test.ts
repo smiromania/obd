@@ -127,7 +127,7 @@ describe('live readings', () => {
     // Given
     await connect('duster', 'drive')
     const live = new LiveStore()
-    live.vehicle = { fuel: 'diesel', displacement: 1461, redline: 4800, fuelPrice: 7.5 }
+    live.vehicle = { fuel: 'diesel', displacement: 1461, redline: 4800, fuelPrice: 7.5, currency: 'RON' }
     const poller = new Poller(session, live)
     for (const id of ['boost', 'power', 'fuelRate', 'o2b1s1', 'battery']) live.subscribe(id, () => {})
     // When

@@ -1,3 +1,4 @@
+import { CURRENCIES, type Currency } from '../core/units'
 import { useEffect, useState } from 'react'
 import { profileIndex } from '../app/connection'
 import { download } from '../app/recorder'
@@ -57,10 +58,11 @@ export function SettingsPage() {
         {profileState === 'ready' && row && <p className="note">{L(`Profil activ, ${row[4]} senzori definiți. Mașina ta poate răspunde doar la o parte.`, `Profile active, ${row[4]} sensors defined. Your car may answer only some of them.`)}</p>}
         {profileState === 'error' && <Notice tone="error">{L('Profilul nu s-a putut încărca.', 'The profile could not be loaded.')}</Notice>}
         <div className="grid3">
-          <Field label={L('Combustibil', 'Fuel')}>{(id) => <select id={id} value={vehicle.fuel} onChange={(e) => veh({ fuel: e.target.value as Vehicle['fuel'] })}><option value="petrol">{L('Benzină', 'Petrol')}</option><option value="diesel">{L('Motorină', 'Diesel')}</option><option value="lpg">GPL</option><option value="hybrid">{L('Hibrid', 'Hybrid')}</option><option value="ev">{L('Electric', 'Electric')}</option></select>}</Field>
+          <Field label={L('Combustibil', 'Fuel')}>{(id) => <select id={id} value={vehicle.fuel} onChange={(e) => veh({ fuel: e.target.value as Vehicle['fuel'] })}><option value="petrol">{L('Benzină', 'Petrol')}</option><option value="diesel">{L('Motorină', 'Diesel')}</option><option value="lpg">{L('GPL', 'LPG')}</option><option value="hybrid">{L('Hibrid', 'Hybrid')}</option><option value="ev">{L('Electric', 'Electric')}</option></select>}</Field>
           <Field label={L('Cilindree, cm³', 'Engine size, cc')} hint={L('Pentru consumul estimat', 'For estimated consumption')}>{(id, d) => <input id={id} aria-describedby={d} type="number" key={vehicle.displacement} defaultValue={vehicle.displacement} onBlur={(e) => veh({ displacement: num(e.target.value, 300, 9000, vehicle.displacement) })} />}</Field>
           <Field label={L('Turație maximă', 'Redline')} hint={L('Zona roșie și banda de turație', 'Red zone and shift strip')}>{(id, d) => <input id={id} aria-describedby={d} type="number" step={100} key={vehicle.redline} defaultValue={vehicle.redline} onBlur={(e) => veh({ redline: num(e.target.value, 2000, 15000, vehicle.redline) })} />}</Field>
-          <Field label={L('Preț combustibil, lei/L', 'Fuel price, lei/L')}>{(id) => <input id={id} type="number" step="0.01" key={vehicle.fuelPrice} defaultValue={vehicle.fuelPrice} onBlur={(e) => veh({ fuelPrice: num(e.target.value, 0, 100, vehicle.fuelPrice) })} />}</Field>
+          <Field label={L('Preț combustibil, ', 'Fuel price, ') + CURRENCIES[vehicle.currency].label + '/L'}>{(id) => <input id={id} type="number" step="0.01" key={vehicle.fuelPrice} defaultValue={vehicle.fuelPrice} onBlur={(e) => veh({ fuelPrice: num(e.target.value, 0, 100, vehicle.fuelPrice) })} />}</Field>
+          <Field label={L('Monedă', 'Currency')}>{(id) => <select id={id} value={vehicle.currency} onChange={(e) => { const currency = e.target.value as Currency; veh({ currency, ...(vehicle.fuelPrice === CURRENCIES[vehicle.currency].price ? { fuelPrice: CURRENCIES[currency].price } : {}) }) }}><option value="EUR">Euro</option><option value="RON">{L('Lei', 'Romanian lei')}</option></select>}</Field>
         </div>
       </section>
 

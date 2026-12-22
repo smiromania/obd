@@ -1,3 +1,4 @@
+import type { Currency } from './units'
 export type Text2 = { ro: string; en: string }
 export type Group = 'engine' | 'fuel' | 'air' | 'temp' | 'exhaust' | 'electric' | 'trip' | 'status' | 'profile' | 'custom'
 
@@ -6,6 +7,7 @@ export interface Vehicle {
   displacement: number
   redline: number
   fuelPrice: number
+  currency: Currency
 }
 
 export type Source =
@@ -195,7 +197,7 @@ const tripSignals: Signal[] = [
   trip('tripAverage', 'Consum mediu parcurs', 'Trip average', 'AVG', 'L/100km', 0, 25, 1),
   trip('tripTime', 'Durată parcurs', 'Trip time', 'TIME', 'min', 0, 600, 0),
   trip('tripSpeed', 'Viteză medie', 'Average speed', 'AVS', 'km/h', 0, 200, 0),
-  trip('tripCost', 'Cost parcurs', 'Trip cost', 'COST', 'lei', 0, 500, 2),
+  trip('tripCost', 'Cost parcurs', 'Trip cost', 'COST', 'money', 0, 500, 2),
   trip('accelG', 'Accelerație', 'Acceleration', 'G', 'g', -1, 1, 2),
 ]
 

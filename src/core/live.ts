@@ -28,7 +28,7 @@ export class LiveStore {
   private subs = new Map<string, Set<() => void>>()
   private wanted = new Map<string, number>()
   readonly unsupported = new Set<string>()
-  vehicle: Vehicle = { fuel: 'petrol', displacement: 1600, redline: 6500, fuelPrice: 7.5 }
+  vehicle: Vehicle = { fuel: 'petrol', displacement: 1600, redline: 6500, fuelPrice: 1.6, currency: 'EUR' }
   trip = emptyTrip()
   extremes = new Map<string, { min: number; max: number; sum: number; n: number }>()
   readonly listeners = new Set<(id: string, p: Point) => void>()

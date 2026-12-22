@@ -7,6 +7,7 @@ import type { AdapterInfo, AuditEntry, FreezeFrame, ModuleInfo, MonitorTest } fr
 import type { TransportKind } from '../core/transport'
 import type { Vehicle } from '../core/signals'
 import type { UnitSystem } from '../core/units'
+import { CURRENCIES, setCurrency, type Currency } from '../core/units'
 import { fromTemplate, TEMPLATES } from '../gauges/templates'
 import type { Dashboard } from '../gauges/types'
 
@@ -58,12 +59,13 @@ interface Actions {
 
 // English unless the Romanian address was opened.
 const startLang: Lang = typeof location !== 'undefined' && /^\/ro\/?$/.test(location.pathname) ? 'ro' : 'en'
+const money = (lang: Lang) => { const currency: Currency = lang === 'ro' ? 'RON' : 'EUR'; return { currency, fuelPrice: CURRENCIES[currency].price } }
 const first = [fromTemplate(TEMPLATES[0], startLang), fromTemplate(TEMPLATES[1], startLang)]
 
 export const initial = (): Persisted => ({
   lang: startLang,
   theme: 'auto', units: 'metric', level: 'read', sound: true, accepted: false,
-  vehicle: { fuel: 'petrol', displacement: 1600, redline: 6000, fuelPrice: 7.5 },
+  vehicle: { fuel: 'petrol', displacement: 1600, redline: 6000, ...money(startLang) },
   car: { slug: null, year: null }, dashboards: first, active: first[0].id, custom: [], reports: [], audit: [], charted: ['rpm', 'speed', 'coolant'],
 })
 
@@ -84,14 +86,30 @@ export const useStore = create<Persisted & Actions>()(
     }),
     {
       name: 'bord',
-      version: 2,
-      // Version 1 stored Romanian for everyone, chosen or not.
-      migrate: (old, v) => ({ ...(old as Persisted & Actions), ...(v < 2 ? { lang: startLang } : {}) }),
+      version: 3,
+      migrate: (old, v) => {
+        const s = old as Persisted & Actions
+        // Version 1 stored Romanian for everyone, chosen or not.
+        if (v < 2) s.lang = startLang
+        // Before version 3 every price was in lei.
+        if (v < 3 && s.vehicle) s.vehicle = { ...s.vehicle, ...(s.vehicle.fuelPrice === CURRENCIES.RON.price ? money(s.lang) : { currency: 'RON' }) }
+        return s
+      },
       // Expert mode never survives a restart: it has to be chosen again each time.
       partialize: (s) => ({ ...s, level: s.level === 'expert' ? 'service' : s.level }),
     },
   ),
 )
+
+// Currency follows the language only while the fuel price is still the preset one.
+useStore.subscribe((s, old) => {
+  const { fuelPrice, currency } = s.vehicle
+  // Backups from before the currency setting were in lei.
+  if (!CURRENCIES[currency]) return s.set({ vehicle: { ...s.vehicle, currency: 'RON' } })
+  if (s.lang !== old.lang && fuelPrice === CURRENCIES[currency].price && currency !== money(s.lang).currency) s.set({ vehicle: { ...s.vehicle, ...money(s.lang) } })
+})
+setCurrency(useStore.getState().vehicle.currency)
+useStore.subscribe((s) => { if (CURRENCIES[s.vehicle.currency]) setCurrency(s.vehicle.currency) })
 
 export type Status = 'idle' | 'connecting' | 'ready' | 'lost'
 export interface Runtime {

@@ -71,3 +71,28 @@ test('dashboards made from templates follow the language, renamed ones keep thei
   await page.getByRole('button', { name: 'Română' }).click()
   await expect(names).toHaveText(['Zi de zi', 'Duba mea'])
 })
+
+test('fuel cost is in euro in English and in lei in Romanian, until the driver sets a price', async ({ page }) => {
+  // Given
+  await page.goto('/settings')
+  const price = page.getByRole('spinbutton', { name: /^(Fuel price|Preț combustibil), (€|lei)\/L$/ })
+  // When / Then
+  await expect(page.getByLabel('Fuel price, €/L')).toHaveValue('1.6')
+  await page.getByRole('button', { name: 'Română' }).click()
+  await expect(page.getByLabel('Preț combustibil, lei/L')).toHaveValue('7.5')
+  await price.fill('8.2')
+  await price.blur()
+  await page.getByRole('button', { name: 'English' }).click()
+  await expect(page.getByLabel('Fuel price, lei/L')).toHaveValue('8.2')
+  await page.getByLabel('Currency').selectOption('EUR')
+  await expect(page.getByLabel('Fuel price, €/L')).toHaveValue('8.2')
+})
+
+test('a price saved in lei before currencies existed stays in lei', async ({ page }) => {
+  // Given
+  await page.addInitScript(() => localStorage.setItem('bord', JSON.stringify({ state: { lang: 'en', vehicle: { fuel: 'diesel', displacement: 1461, redline: 4800, fuelPrice: 7.9 } }, version: 2 })))
+  // When
+  await page.goto('/settings')
+  // Then
+  await expect(page.getByLabel('Fuel price, lei/L')).toHaveValue('7.9')
+})
